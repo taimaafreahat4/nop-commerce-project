@@ -1,0 +1,45 @@
+@using Nop.Services.Configuration
+@using Nop.Core
+@inject ISettingService forgeSettings
+@inject IWorkContext forgeWork
+@{
+    var enabled = await forgeSettings.GetSettingByKeyAsync("ForgeAssistant.Enabled", true);
+    var ar = (await forgeWork.GetWorkingLanguageAsync()).LanguageCulture.StartsWith("ar");
+}
+@if (enabled)
+{
+    <link rel="stylesheet" href="~/forge-assistant/chat.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/forge-assistant/mascot.css" asp-append-version="true" />
+    <div id="forge-chat" dir="@(ar ? "rtl" : "ltr")" data-ar="@(ar ? "true" : "false")">
+        <div hidden>@Html.AntiForgeryToken()</div>
+        <section id="forge-chat-panel" class="forge-chat-panel" hidden role="dialog" aria-labelledby="forge-chat-title">
+            <header class="forge-chat-header">
+                <div class="forge-chat-avatar" aria-hidden="true"><img src="~/forge-assistant/penguin.png" alt="" width="54" height="54" /></div>
+                <div class="forge-chat-identity"><span class="forge-chat-kicker">FORGE GUIDE</span><h2 id="forge-chat-title">@(ar ? "رفيقك على القمة" : "Your mountain guide")</h2><span class="forge-chat-status"><i></i>@(ar ? "نساعدك تختار معداتك" : "Here to help you gear up")</span></div>
+                <div class="forge-chat-controls"><button type="button" class="forge-chat-minimize" aria-label="@(ar ? "تصغير المحادثة" : "Minimize chat")"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button type="button" class="forge-chat-close" aria-label="@(ar ? "إغلاق المحادثة" : "Close chat")"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+            </header>
+            <div class="forge-chat-messages" role="log" aria-live="polite" aria-relevant="additions text">
+                <div class="forge-chat-welcome">
+                    <span class="forge-chat-overline">@(ar ? "مغامرتك تبدأ من هون" : "YOUR NEXT ADVENTURE STARTS HERE")</span>
+                    <h3>@(ar ? "جاهز للثلج؟" : "Ready for the snow?")<span aria-hidden="true">✦</span></h3>
+                    <p>@(ar ? "احكيلي عن مستواك وميزانيتك، وخلّينا نلاقي المعدات المناسبة إلك." : "Tell me your riding level and budget. Let’s find the right gear for your next run.")</p>
+                    <div class="forge-chat-quick" aria-label="@(ar ? "أسئلة مقترحة" : "Suggested questions")"></div>
+                </div>
+            </div>
+            <div class="forge-chat-compose">
+                <form class="forge-chat-form">
+                    <input maxlength="500" required autocomplete="off" placeholder="@(ar ? "شو بدك تجهّز لرحلتك؟" : "What are you looking for?")" aria-label="@(ar ? "رسالتك" : "Your message")" />
+                    <button type="submit" aria-label="@(ar ? "إرسال" : "Send")"><svg viewBox="0 0 24 24"><path d="m5 12 14-7-5 14-3-6-6-1Zm6 1 8-8"/></svg></button>
+                </form>
+                <span class="forge-chat-footnote">@(ar ? "اختيارك أسهل مع FORGE" : "Find your fit with FORGE")</span>
+            </div>
+        </section>
+        <button type="button" class="forge-chat-toggle" aria-expanded="false" aria-controls="forge-chat-panel" aria-label="@(ar ? "افتح مساعد FORGE" : "Open FORGE guide")">
+            @await Html.PartialAsync("~/Themes/Forge/Views/Shared/_ForgePenguin.cshtml", ar)
+        </button>
+    </div>
+    <script src="~/forge-assistant/mascot.js" asp-append-version="true" asp-location="Footer"></script>
+    <script src="~/forge-assistant/chat.js" asp-append-version="true" asp-location="Footer"></script>
+}
+
+

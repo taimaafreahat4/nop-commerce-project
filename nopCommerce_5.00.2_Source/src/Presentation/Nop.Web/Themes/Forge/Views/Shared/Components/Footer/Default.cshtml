@@ -1,0 +1,52 @@
+@model FooterModel
+@using Nop.Core
+@using Nop.Core.Domain.Catalog
+@using Nop.Services.Configuration
+@using Nop.Services.Catalog
+@using Nop.Services.Localization
+@using Nop.Services.Seo
+@inject IWorkContext workContext
+@inject ISettingService settings
+@inject ICategoryService footerCategories
+@inject ILocalizationService footerLocalization
+@inject IUrlRecordService footerUrls
+@{
+    var ar = (await workContext.GetWorkingLanguageAsync()).LanguageCulture.StartsWith("ar");
+    var categories = await footerCategories.GetAllCategoriesDisplayedOnHomepageAsync();
+}
+<footer class="footer forge-footer-v2">
+    <div class="forge-footer-inner">
+        <div class="forge-footer-intro">
+            <div><span class="forge-footer-eyebrow">FORGE / BEYOND THE EVERYDAY</span><h2>@(ar ? "نلتقي على القمة." : "See you on the slopes.")</h2></div>
+            <a class="forge-footer-shop" href="@Url.RouteUrl(NopRouteNames.General.SEARCH)">@(ar ? "جهّز مغامرتك القادمة" : "Gear up for your next adventure")<span aria-hidden="true">@(ar ? "←" : "→")</span></a>
+        </div>
+        <div class="forge-footer-main">
+            <div class="forge-footer-brandblock">
+                <a class="forge-brand" href="@Url.Content("~/")" aria-label="@(ar ? "FORGE — الرئيسية" : "FORGE home")"><svg viewBox="0 0 48 38" width="48" height="38" aria-hidden="true"><path fill="#5cd6e8" d="M1 34 20 3 31 21 37 11 47 34H1Z"/><path fill="#fff" d="m20 3-8 14 8-4 7 5-7-15Z"/></svg><span>FORGE<small>SNOW EQUIPMENT</small></span></a>
+                <p>@(ar ? "لكل مغامرة بداية. اكتشف معدات التزلج والسنو بورد والطبقات الشتوية التي تكمّل رحلتك." : "Every adventure starts somewhere. Discover skis, snowboards and winter layers for wherever the mountain takes you.")</p>
+                <span class="forge-footer-signature"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>@(ar ? "الأردن · معدات لمغامرتك" : "JORDAN · MADE FOR ADVENTURE")</span>
+            </div>
+            <nav class="forge-footer-nav" aria-labelledby="forge-footer-collections"><h3 id="forge-footer-collections">@(ar ? "اختر معداتك" : "Find your gear")</h3><ul>
+                @foreach (var category in categories.Take(4))
+                {
+                    var categoryUrl = await NopUrl.RouteGenericUrlAsync<Category>(new { SeName = await footerUrls.GetSeNameAsync(category) });
+                    <li><a href="@categoryUrl">@(await footerLocalization.GetLocalizedAsync(category, c => c.Name))</a></li>
+                }
+                <li><a href="@Url.RouteUrl(NopRouteNames.General.NEW_PRODUCTS)">@(ar ? "وصل حديثًا" : "New arrivals") <span class="forge-footer-new">@(ar ? "جديد" : "NEW")</span></a></li>
+            </ul></nav>
+            <nav class="forge-footer-nav" aria-labelledby="forge-footer-support"><h3 id="forge-footer-support">@(ar ? "معك بكل خطوة" : "Here to help")</h3><ul>
+                <li><a href="@Url.Content("~/size-guide")">@(ar ? "دليل المقاسات" : "Size guide")</a></li>
+                <li><a href="@Url.Content("~/shipping-returns")">@(ar ? "الشحن والإرجاع" : "Shipping & returns")</a></li>
+                <li><a href="@Url.Content("~/about-us")">@(ar ? "حكاية FORGE" : "About FORGE")</a></li>
+                <li><a href="@Url.RouteUrl(NopRouteNames.General.CONTACT_US)">@(ar ? "تواصل معنا" : "Contact us")</a></li>
+            </ul></nav>
+        </div>
+        <div class="forge-footer-bottom">
+            <div class="forge-footer-legal"><span>© @DateTime.Now.Year @Model.StoreName. @(ar ? "جميع الحقوق محفوظة." : "All rights reserved.")</span><a href="@Url.Content("~/privacy-notice")">@(ar ? "الخصوصية" : "Privacy")</a><a href="@Url.Content("~/conditions-of-use")">@(ar ? "الشروط" : "Terms")</a></div>
+            <div class="forge-footer-attribution">
+                @if (!Model.HidePoweredByNopCommerce) { <span>Powered by <a href="@(OfficialSite.Main)" target="_blank" rel="noopener">nopCommerce</a></span> }
+                @if (!await settings.GetSettingByKeyAsync("ThemeForgeSettings.HideThemeCredit", false)) { <span>Theme by <a href="https://www.foxnetsoft.com/" target="_blank" rel="nofollow noopener">FoxNetSoft</a></span> }
+            </div>
+        </div>
+    </div>
+</footer>

@@ -1,0 +1,33 @@
+@model HomepageNewsItemsModel
+@{
+    var ar = (await workContext.GetWorkingLanguageAsync()).LanguageCulture.StartsWith("ar");
+}
+@if (Model.NewsItems.Any())
+{
+    <section class="forge-journal" aria-labelledby="forge-journal-title">
+        <div class="forge-journal-heading">
+            <div><span class="forge-journal-eyebrow">THE FORGE JOURNAL</span><h2 id="forge-journal-title">@(ar ? "من التجهيز إلى القمة" : "A little knowledge. A better adventure.")</h2><p>@(ar ? "أفكار ونصائح تساعدك تستعد ليومك القادم على الثلج." : "Inspiration and practical tips for your next day on the snow.")</p></div>
+            <a class="forge-journal-archive" href="@Url.RouteUrl(NewsDefaults.Routes.Public.NewsArchive)">@(ar ? "اكتشف دليل الجبل" : "Explore the journal")<span aria-hidden="true">@(ar ? "←" : "→")</span></a>
+        </div>
+        <div class="forge-journal-grid">
+            @foreach (var item in Model.NewsItems)
+            {
+                var slug = item.SeName ?? "";
+                var fit = slug.Contains("size") || slug.Contains("ski-size") || item.Title.Contains("طول");
+                var winter = slug.Contains("winter") || item.Title.Contains("الشتاء");
+                var imageName = fit ? "journal-fit.jpg" : winter ? "journal-winter.jpg" : "journal-preparation.jpg";
+                var tag = fit ? (ar ? "دليل المعدات" : "GEAR GUIDE") : winter ? (ar ? "إلهام الشتاء" : "WINTER INSPIRATION") : (ar ? "قبل الانطلاق" : "MOUNTAIN ESSENTIALS");
+                var articleUrl = await NopUrl.RouteGenericUrlAsync<NewsItem>(new { SeName = item.SeName });
+                <article class="forge-journal-card">
+                    <a class="forge-journal-image" href="@articleUrl" tabindex="-1" aria-hidden="true"><img src="@Url.Content("~/forge-media/" + imageName)" alt="" width="960" height="540" loading="lazy" decoding="async" /><span>@tag</span></a>
+                    <div class="forge-journal-copy">
+                        <time datetime="@item.CreatedOn.ToString("yyyy-MM-dd")">@item.CreatedOn.ToString("dd MMM yyyy", System.Globalization.CultureInfo.GetCultureInfo(ar ? "ar-JO" : "en-GB"))</time>
+                        <h3><a href="@articleUrl">@item.Title</a></h3>
+                        <div class="forge-journal-summary">@Html.Raw(item.Short)</div>
+                        <a class="forge-journal-read" href="@articleUrl" aria-label="@(ar ? "اقرأ: " : "Read: ")@item.Title">@(ar ? "اقرأ المقال" : "Read the story")<span aria-hidden="true">@(ar ? "←" : "↗")</span></a>
+                    </div>
+                </article>
+            }
+        </div>
+    </section>
+}

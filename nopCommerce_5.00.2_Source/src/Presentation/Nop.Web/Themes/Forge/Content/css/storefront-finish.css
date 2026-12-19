@@ -1,0 +1,61 @@
+/* The FORGE journal and footer share the store's navy/cyan identity. */
+.forge-journal{width:100%;padding-block:12px 20px}
+.forge-journal-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:30px;text-align:start}
+.forge-journal-eyebrow{display:block;font-size:11px;letter-spacing:.17em;line-height:1.5;color:#167683;font-weight:800;margin-bottom:12px}
+.forge-journal-heading h2{font-size:clamp(26px,3vw,38px);line-height:1.3;letter-spacing:-.035em;font-weight:750;text-transform:none;color:#12303f;margin:0;max-width:650px}
+.forge-journal-heading p{margin:12px 0 0;font-size:14px;line-height:1.8;color:#617987}
+.forge-journal-archive{display:inline-flex;align-items:center;gap:16px;flex:none;min-height:44px;color:#145e6a;font-size:13px;font-weight:700;text-decoration:none;border-bottom:1px solid #9abfc7}
+.forge-journal-archive:hover{color:#12303f;border-color:#12303f;text-decoration:none}
+.forge-journal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.forge-journal-card{display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #dce6ea;border-radius:16px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+.forge-journal-card:hover{transform:translateY(-4px);box-shadow:0 14px 35px #12303f12}
+.forge-journal-image{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;background:#183d4c}
+.forge-journal-image::after{position:absolute;content:"";inset:0;background:linear-gradient(0deg,#061e3480,transparent 65%);pointer-events:none}
+.forge-journal-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.forge-journal-card:hover .forge-journal-image img{transform:scale(1.045)}
+.forge-journal-image>span{position:absolute;z-index:1;inset-inline-start:20px;bottom:18px;border:1px solid #ffffff70;border-radius:30px;padding:6px 10px;font-size:9px;font-weight:700;letter-spacing:.09em;line-height:1.5;color:#fff;background:#11314185;backdrop-filter:blur(8px)}
+.forge-journal-copy{display:flex;flex-direction:column;flex:1;padding:24px;text-align:start}
+.forge-journal-copy time{display:block;color:#758995;font-size:11px;letter-spacing:.04em;font-style:normal;margin-bottom:12px}
+.forge-journal-copy h3{font-size:clamp(18px,1.65vw,23px);line-height:1.45;font-weight:750;letter-spacing:-.02em;text-transform:none;color:#12303f;margin:0 0 12px}
+.forge-journal-copy h3 a{color:inherit;text-decoration:none}
+.forge-journal-copy h3 a:hover{color:#167683}
+.forge-journal-summary{font-size:13px;line-height:1.85;color:#607783;margin-bottom:22px}
+.forge-journal-summary p{margin:0;text-align:start}
+.forge-journal-summary p+p{margin-top:8px}
+.forge-journal-read{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;margin-top:auto;border-top:1px solid #e3ecef;padding-top:15px;font-size:12px;font-weight:750;color:#145e6a;text-decoration:none}
+.forge-journal-read>span{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#edf6f7;font-size:18px;transition:background .2s}
+.forge-journal-read:hover{color:#12303f;text-decoration:none}
+.forge-journal-read:hover>span{background:#bfeff4}
+.footer.forge-footer-v2{position:relative;isolation:isolate;background:#0d2836;color:#c2d3dd;border-top:3px solid #5cd6e8;overflow:hidden}
+.forge-footer-v2::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 85% 0%,#26596980,transparent 55%);pointer-events:none}
+.forge-footer-inner{max-width:var(--forge-container);margin-inline:auto;padding:0 var(--forge-gutter)}
+.forge-footer-intro{display:flex;align-items:center;justify-content:space-between;gap:28px;padding-block:46px 34px;border-bottom:1px solid #ffffff1c}
+.forge-footer-eyebrow{display:block;color:#86dce7;font-size:10px;line-height:1.5;letter-spacing:.18em;font-weight:750;margin-bottom:12px}
+.forge-footer-intro h2{color:#f1f8fb;font-size:clamp(28px,3.2vw,42px);letter-spacing:-.04em;line-height:1.3;font-weight:700;text-transform:none;margin:0}
+.forge-footer-shop{display:inline-flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 20px;min-height:50px;border:1px solid #6ca7b680;border-radius:8px;color:#f1f8fb;background:#ffffff05;font-size:13px;font-weight:650;text-decoration:none;flex:none;transition:background .2s,border-color .2s}
+.forge-footer-shop>span{color:#79dce9;font-size:20px}
+.forge-footer-shop:hover{color:white;background:#ffffff0c;border-color:#5cd6e8;text-decoration:none}
+.forge-footer-main{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:clamp(32px,6vw,100px);padding-block:38px}
+.forge-footer-brandblock .forge-brand{align-self:flex-start}
+.forge-footer-brandblock p{max-width:350px;font-size:13px;line-height:1.95;color:#b1c7d3;margin:18px 0 22px}
+.forge-footer-signature{display:inline-flex;align-items:center;gap:8px;font-size:9px;letter-spacing:.09em;color:#8faeba;line-height:1.7}
+.forge-footer-signature svg{width:16px;height:16px;flex:none;fill:none;stroke:#72c9d5;stroke-width:1.5}
+.forge-footer-nav h3{color:#f1f8fb;font-size:14px;line-height:1.6;font-weight:700;letter-spacing:0;text-transform:none;margin:0 0 16px}
+.forge-footer-nav ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:2px}
+.forge-footer-nav a{display:inline-flex;align-items:center;gap:10px;min-height:36px;color:#b1c7d3;font-size:13px;line-height:1.65;text-decoration:none;transition:color .2s}
+.forge-footer-nav a:hover{color:#80e1ed;text-decoration:underline;text-underline-offset:5px}
+.forge-footer-new{padding:1px 6px;border:1px solid #74dce84d;border-radius:4px;font-size:8px;letter-spacing:.08em;color:#87e1eb;line-height:1.8}
+.forge-footer-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 30px;border-top:1px solid #ffffff1c;padding-block:22px 76px;font-size:10px;line-height:1.9}
+.forge-footer-legal{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;color:#91aeba}
+.forge-footer-legal a{color:#c4d6df;text-decoration:none}
+.forge-footer-legal a:hover{color:#80e1ed;text-decoration:underline}
+.forge-footer-attribution{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:9px;color:#91aeba;padding-inline-end:90px}
+.forge-footer-attribution a{color:#c4d6df;text-decoration:none}
+.forge-footer-attribution a:hover{color:#80e1ed;text-decoration:underline}
+:is(.forge-journal,.forge-footer-v2) a:focus-visible{outline:3px solid #28b4cb;outline-offset:4px}
+[dir=rtl] :is(.forge-journal-heading h2,.forge-journal-copy h3,.forge-footer-intro h2){letter-spacing:0;line-height:1.5}
+[dir=rtl] :is(.forge-journal-image>span,.forge-footer-signature){letter-spacing:0}
+@media(max-width:1023px){.forge-journal-grid{gap:18px}.forge-journal-copy{padding:20px}.forge-journal-heading{align-items:flex-start;flex-direction:column;gap:12px}.forge-footer-main{grid-template-columns:1.2fr 1fr 1fr;gap:28px}.forge-footer-intro{gap:24px}.forge-footer-shop{font-size:12px;gap:16px}}
+@media(max-width:767px){.forge-journal-grid{grid-template-columns:1fr;gap:24px}.forge-journal-card{display:grid;grid-template-columns:40% 1fr}.forge-journal-image{height:100%;aspect-ratio:auto}.forge-journal-image>span{inset-inline-start:12px;bottom:12px;font-size:8px;padding:5px 8px}.forge-journal-copy{padding:20px}.forge-journal-copy h3{font-size:20px}.forge-footer-intro{align-items:flex-start;flex-direction:column;padding-block:36px 28px}.forge-footer-main{grid-template-columns:1fr 1fr;gap:28px;padding-block:28px}.forge-footer-brandblock{grid-column:1/-1}.forge-footer-brandblock p{max-width:440px}.forge-footer-nav a{min-height:42px}.forge-footer-bottom{gap:14px;padding-bottom:106px}.forge-footer-attribution{padding-inline-end:0}}
+@media(max-width:479px){.forge-journal{padding-bottom:8px}.forge-journal-heading{margin-bottom:24px}.forge-journal-heading h2{font-size:27px}.forge-journal-card{display:flex}.forge-journal-image{height:auto;aspect-ratio:16/9}.forge-journal-image>span{inset-inline-start:18px;bottom:16px;font-size:9px}.forge-journal-copy{padding:22px}.forge-footer-shop{width:100%;font-size:12px}.forge-footer-main{gap:28px 18px}.forge-footer-nav a{font-size:12px}.forge-footer-legal>span{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.forge-journal-card,.forge-journal-image img,.forge-journal-read>span,.forge-footer-shop,.forge-footer-nav a{transition:none}.forge-journal-card:hover,.forge-journal-card:hover .forge-journal-image img{transform:none}}

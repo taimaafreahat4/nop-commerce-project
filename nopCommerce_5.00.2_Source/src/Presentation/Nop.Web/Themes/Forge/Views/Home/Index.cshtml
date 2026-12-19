@@ -1,0 +1,70 @@
+@using Nop.Services.Localization
+@using Nop.Core
+@inject ILocalizationService localizationService
+@inject IStoreContext storeContext
+@inject IWorkContext workContext
+@{
+    Layout = "_ColumnsOne";
+    var store = await storeContext.GetCurrentStoreAsync();
+    var homepageTitle = await localizationService.GetLocalizedAsync(store, s => s.HomepageTitle);
+    var homepageDescription = await localizationService.GetLocalizedAsync(store, s => s.HomepageDescription);
+    if (!string.IsNullOrEmpty(homepageTitle)) NopHtml.AddTitleParts(homepageTitle);
+    if (!string.IsNullOrEmpty(homepageDescription)) NopHtml.AddMetaDescriptionParts(homepageDescription);
+    NopHtml.AppendPageCssClassParts("html-home-page");
+    var ar = (await workContext.GetWorkingLanguageAsync()).LanguageCulture.StartsWith("ar");
+    var search = Url.RouteUrl(NopRouteNames.General.SEARCH);
+}
+<link rel="stylesheet" href="~/Themes/Forge/Content/css/home.css" asp-append-version="true" />
+<div class="page home-page">
+    <div class="page-body">
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageTop })
+        <section class="forge-film" aria-labelledby="forge-film-title">
+            <img class="forge-film__poster" src="~/forge-media/mountain-poster.jpg" alt="" width="1280" height="720" fetchpriority="high" />
+            <video id="forge-hero-video" class="forge-film__video" data-src="@Url.Content("~/forge-media/mountain-film.mp4")" poster="@Url.Content("~/forge-media/mountain-poster.jpg")" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+            <div class="forge-film__content">
+                <span class="forge-home-kicker">FORGE / @(ar ? "مغامرتك الشتوية تبدأ هنا" : "MADE FOR YOUR NEXT ADVENTURE")</span>
+                <h1 id="forge-film-title">@if (ar) { <text>انطلق نحو<br />القمة.</text> } else { <text>Find your line.<br />Own the mountain.</text> }</h1>
+                <p>@(ar ? "من أول نزلة إلى مغامرتك القادمة. اكتشف معدات التزلج والسنو بورد والملابس التي تكمّل رحلتك." : "From your first turns to your next adventure. Discover skis, snowboards and the gear to make every run your own.")</p>
+                <div class="forge-home-actions">
+                    <a class="forge-home-button" href="#forge-categories">@(ar ? "اكتشف المعدات" : "Explore the gear") <span aria-hidden="true">@(ar ? "←" : "→")</span></a>
+                    <a class="forge-home-button forge-home-button--ghost" href="@search">@(ar ? "تسوق المجموعة" : "Shop the collection")</a>
+                </div>
+            </div>
+            <div class="forge-film__bottom">
+                <span class="forge-film__caption">SKI · SNOWBOARD · EXPLORE</span>
+                <button class="forge-film__toggle" type="button" hidden aria-controls="forge-hero-video" aria-pressed="false" data-play="@(ar ? "تشغيل الفيديو" : "Play film")" data-pause="@(ar ? "إيقاف الفيديو" : "Pause film")">
+                    <svg class="play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m6 3 11 7-11 7Z" /></svg>
+                    <svg class="pause-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h4v14H5zm6 0h4v14h-4z" /></svg><span>@(ar ? "تشغيل الفيديو" : "Play film")</span>
+                </button>
+            </div>
+        </section>
+        <section class="forge-home-benefits" aria-label="@(ar ? "تجربة FORGE" : "The FORGE experience")">
+            <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m3 26 10-20 6 12 4-7 6 15ZM9 14l4 3 4-3" /></svg><strong>@(ar ? "لكل مستوى ومغامرة" : "For every level")</strong><small>@(ar ? "معدات لأول نزلة وما بعدها" : "From first turns to new terrain")</small></div>
+            <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h17v18H4zM21 12h4l4 7v5h-8M21 19h8" /><circle cx="9" cy="25" r="3"/><circle cx="24" cy="25" r="3"/></svg><strong>@(ar ? "توصيل داخل الأردن" : "Delivery across Jordan")</strong><small>@(ar ? "مجاني للطلبات فوق 50 د.أ" : "Free on orders over JOD 50")</small></div>
+            <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 22H4V14a12 12 0 0 1 24 0v8h-5M6 12h4v12H6zm16 0h4v12h-4zM26 24c0 4-5 5-10 5" /></svg><strong>@(ar ? "مساعدك في اختيار المعدات" : "A guide by your side")</strong><small>@(ar ? "اقتراحات حسب مستواك وميزانيتك" : "Find gear for your level and budget")</small></div>
+        </section>
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBeforeCategories })
+        <section id="forge-categories" class="forge-home-section forge-home-categories" aria-labelledby="forge-categories-title">
+            <div class="forge-home-heading"><div><span class="forge-home-kicker">01 / @(ar ? "اختر وجهتك" : "CHOOSE YOUR TERRAIN")</span><h2 id="forge-categories-title">@(ar ? "كل ما تحتاجه للثلج" : "Your mountain. Your setup.")</h2><p>@(ar ? "أربع فئات، وكل تفاصيل رحلتك في مكان واحد." : "Four collections. Everything you need for the mountain.")</p></div></div>
+            @await Component.InvokeAsync(typeof(HomepageCategoriesViewComponent))
+        </section>
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBeforeProducts })
+        <section class="forge-home-section forge-home-products" aria-labelledby="forge-picks-title">
+            <div class="forge-home-heading"><div><span class="forge-home-kicker">02 / @(ar ? "جهّز مغامرتك" : "GEAR UP")</span><h2 id="forge-picks-title">@(ar ? "اختيارات من FORGE" : "Selected for your next run")</h2><p>@(ar ? "ابدأ بهذه الاختيارات، وابنِ تجهيزتك على طريقتك." : "Start with these essentials. Build a setup that feels like you.")</p></div><a class="forge-home-link" href="@search">@(ar ? "عرض كل المنتجات" : "Explore all products") <span aria-hidden="true">@(ar ? "←" : "→")</span></a></div>
+            @await Component.InvokeAsync(typeof(HomepageProductsViewComponent))
+        </section>
+        <section class="forge-home-guide" aria-labelledby="forge-guide-title">
+            <div><span class="forge-home-kicker">03 / @(ar ? "بداية موفّقة" : "FIND YOUR FIT")</span><h2 id="forge-guide-title">@(ar ? "أول مرة على الثلج؟" : "First time on the snow?")</h2><p>@(ar ? "التجهيزة المناسبة تبدأ بفهم احتياجك. خذ وقتك في اختيار المقاس والمعدات، وابدأ مغامرتك بخطوات واضحة." : "A great setup starts with the right fit. Get to know your gear, choose your size and prepare for your first day on the mountain.")</p><a class="forge-home-link" href="@Url.Content("~/size-guide")">@(ar ? "اقرأ دليل المقاسات" : "Read the size guide") <span aria-hidden="true">@(ar ? "←" : "→")</span></a></div>
+            <ol class="forge-home-steps"><li><strong>@(ar ? "اختر نوع التزلج" : "Choose your ride")</strong><span>@(ar ? "سكي أو سنو بورد؟ ابدأ بالمعدات المناسبة لنشاطك." : "Skis or a snowboard? Start with your preferred way to ride.")</span></li><li><strong>@(ar ? "اضبط المقاس" : "Find your fit")</strong><span>@(ar ? "راجع دليل المقاسات قبل اختيار الأحذية والملابس." : "Check the size guide before choosing boots and clothing.")</span></li><li><strong>@(ar ? "أكمل تجهيزتك" : "Complete your kit")</strong><span>@(ar ? "أضف الخوذة والنظارات والطبقات المناسبة للطقس." : "Add a helmet, goggles and layers suited to the weather.")</span></li></ol>
+        </section>
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBeforeBestSellers })
+        @* Featured products are the curated home selection; avoid a second repeated product grid. *@
+        <section class="forge-home-help" aria-labelledby="forge-help-title">
+            <img src="~/forge-assistant/penguin.png" alt="" width="110" height="110" loading="lazy" />
+            <div><span class="forge-home-kicker">FORGE GUIDE</span><h2 id="forge-help-title">@(ar ? "محتار من وين تبدأ؟" : "Need a little direction?")</h2><p>@(ar ? "احكي لمساعدنا عن مستواك وميزانيتك، واكتشف معدات تناسب رحلتك." : "Tell our guide your level and budget. Discover gear for your next adventure.")</p></div>
+            <a class="forge-home-button" href="@Url.Content("~/contactus")" data-forge-open-guide>@(ar ? "اسأل مساعد FORGE" : "Ask the FORGE guide") <span aria-hidden="true">↗</span></a>
+        </section>
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBottom })
+    </div>
+</div>
+<script src="~/Themes/Forge/Content/js/home.js" asp-append-version="true" asp-location="Footer"></script>

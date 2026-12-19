@@ -1,0 +1,46 @@
+@model bool
+@{
+    var ar=Model;
+    var asset=Url.Content("~/forge-assistant/penguin.png");
+}
+<span class="forge-penguin" data-state="idle" aria-hidden="true">
+    <span class="forge-penguin-ground"></span>
+    <span class="forge-penguin-aura"></span>
+    <svg class="forge-penguin-character" viewBox="0 0 1254 1254" focusable="false">
+        <defs>
+            <mask id="forge-penguin-body-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1254" height="1254">
+                <rect width="1254" height="1254" fill="white"/>
+                <path d="M922 242H1254V759L916 764 858 693 922 575Z" fill="black"/>
+                <path d="m282 728 65-40 108 42-9 137-83 111-115-26Z" fill="black"/>
+            </mask>
+            <clipPath id="forge-penguin-right"><path d="M922 242H1254V759L916 764 858 693 922 575Z"/></clipPath>
+            <clipPath id="forge-penguin-left"><path d="m282 728 65-40 108 42-9 137-83 111-115-26Z"/></clipPath>
+            <clipPath id="forge-penguin-eye-left"><ellipse cx="461" cy="452" rx="44" ry="60" transform="rotate(12 461 452)"/></clipPath>
+            <clipPath id="forge-penguin-eye-right"><ellipse cx="706" cy="390" rx="37" ry="53" transform="rotate(-8 706 390)"/></clipPath>
+        </defs>
+        <image href="@asset" width="1254" height="1254" mask="url(#forge-penguin-body-mask)"/>
+        <g class="forge-penguin-flipper forge-penguin-flipper-left">
+            <image href="@asset" width="1254" height="1254" clip-path="url(#forge-penguin-left)"/>
+        </g>
+        <g class="forge-penguin-flipper forge-penguin-flipper-right">
+            <image href="@asset" width="1254" height="1254" clip-path="url(#forge-penguin-right)"/>
+        </g>
+        <g class="forge-penguin-eye forge-penguin-eye-left" clip-path="url(#forge-penguin-eye-left)">
+            <ellipse cx="461" cy="452" rx="65" ry="80" fill="#fffaf5"/>
+            <image class="forge-penguin-look" href="@asset" width="1254" height="1254"/>
+            <ellipse class="forge-penguin-lid" cx="461" cy="452" rx="64" ry="78" fill="#163247"/>
+        </g>
+        <g class="forge-penguin-eye forge-penguin-eye-right" clip-path="url(#forge-penguin-eye-right)">
+            <ellipse cx="706" cy="390" rx="55" ry="70" fill="#fffaf5"/>
+            <image class="forge-penguin-look" href="@asset" width="1254" height="1254"/>
+            <ellipse class="forge-penguin-lid" cx="706" cy="390" rx="55" ry="70" fill="#163247"/>
+        </g>
+    </svg>
+    <span class="forge-penguin-spark forge-penguin-spark-one">✦</span>
+    <span class="forge-penguin-spark forge-penguin-spark-two">✧</span>
+    <span class="forge-penguin-sleep">Z<span>z</span></span>
+    <span class="forge-penguin-thought"><i></i><i></i><i></i></span>
+</span>
+<span class="forge-penguin-greeting">@(ar ? "أهلًا! بدك مساعدة؟" : "Hey! Need some help?")</span>
+<span class="forge-penguin-label"><strong>@(ar ? "مساعد FORGE" : "FORGE Guide")</strong><small>@(ar ? "اضغط واحكيلي" : "Tap to say hello")</small></span>
+<span class="forge-penguin-notification" hidden aria-hidden="true"></span>

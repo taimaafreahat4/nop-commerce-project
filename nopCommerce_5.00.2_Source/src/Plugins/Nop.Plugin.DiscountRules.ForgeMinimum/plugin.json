@@ -1,0 +1,11 @@
+{
+  "Group": "Discount requirements",
+  "FriendlyName": "FORGE minimum subtotal",
+  "SystemName": "DiscountRequirement.ForgeMinimum",
+  "Version": "1.00",
+  "SupportedVersions": [ "5.00" ],
+  "Author": "FORGE",
+  "DisplayOrder": 20,
+  "FileName": "Nop.Plugin.DiscountRules.ForgeMinimum.dll",
+  "Description": "Requires a minimum cart subtotal of 100 JOD for SKI20."
+}

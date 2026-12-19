@@ -1,0 +1,28 @@
+/* Archive view: present nopCommerce news as FORGE journal cards as well. */
+html.html-news-list-page .master-column-wrapper{display:block;max-width:var(--forge-container);margin-inline:auto;padding-inline:var(--forge-gutter)}
+.news-list-page{max-width:none;width:100%;margin:0 auto;padding-block:20px 54px}
+.news-list-page .page-title{position:relative;display:flex;align-items:center;min-height:118px;margin:0 0 24px;border-bottom:1px solid #dce6ea;text-align:start}
+.news-list-page .page-title h1{margin:0;color:#12303f;font-size:clamp(32px,4vw,46px);font-weight:750;letter-spacing:-.035em;text-transform:none}
+.news-list-page .page-title .link-rss{position:absolute;inset-inline-end:0;top:50%;transform:translateY(-50%);width:42px;height:42px;display:grid;place-items:center;overflow:hidden;border:1px solid #dbe6e9;border-radius:50%;background:#f3f8f9;font-size:0}
+.news-list-page .page-title .link-rss::before{content:"";width:17px;height:17px;background:#167683;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M5 19a2 2 0 0 1 2 2'/%3E%3Cpath d='M5 12a9 9 0 0 1 9 9'/%3E%3Cpath d='M5 5a16 16 0 0 1 16 16'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M5 19a2 2 0 0 1 2 2'/%3E%3Cpath d='M5 12a9 9 0 0 1 9 9'/%3E%3Cpath d='M5 5a16 16 0 0 1 16 16'/%3E%3C/svg%3E") center/contain no-repeat}
+.news-list-page .page-body{display:grid;gap:24px}
+.news-list-page .news-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.news-list-page .news-item{display:flex;flex-direction:column;min-width:0;margin:0;padding:0;overflow:hidden;border:1px solid #dce6ea;border-radius:15px;background:#fff;box-shadow:0 4px 18px #12303f08;transition:transform .22s,box-shadow .22s,border-color .22s}
+.news-list-page .news-item:hover{transform:translateY(-3px);border-color:#b8d9df;box-shadow:0 14px 34px #12303f12}
+.news-list-page .news-head{display:flex;flex-direction:column;gap:16px;padding:24px 24px 0}
+.news-list-page .news-title{color:#12303f;text-decoration:none}
+.news-list-page .news-title h2{margin:0;color:inherit;font-size:19px;line-height:1.5;font-weight:750;text-align:start;letter-spacing:-.02em;text-transform:none}
+.news-list-page .news-title:hover{color:#167683}
+.news-list-page .news-date{display:block;width:max-content;max-width:100%;padding:7px 11px;border-radius:30px;background:#eef6f7;color:#66808c;font-size:10px;line-height:1.5;font-style:normal}
+.news-list-page .news-body{flex:1;padding:18px 24px 24px;color:#536e7b;font-size:13px;line-height:1.9;text-align:start}
+.news-list-page .news-body p{margin:0;text-align:start}
+.news-list-page .buttons{margin:0;padding:0 24px 20px;text-align:start}
+.news-list-page .read-more{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-height:42px;padding:8px 13px;border:1px solid #cee2e6;border-radius:7px;color:#145e6a;background:#f4f9fa;font-size:12px;font-weight:700;text-decoration:none}
+.news-list-page .read-more::after{content:"↗";font-size:17px}
+.news-list-page .read-more:hover{background:#e3f6f8;border-color:#9ddde5;text-decoration:none}
+.news-list-page .pager{justify-self:center;margin:4px 0 0}
+.news-item-page{max-width:920px;margin-inline:auto;padding-block:20px 54px}
+.news-item-page .news-body{line-height:1.9;color:#385361}
+@media(max-width:900px){.news-list-page .news-items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){html.html-news-list-page .master-column-wrapper{padding-inline:16px}.news-list-page{padding-block:6px 36px}.news-list-page .page-title{min-height:92px;margin-bottom:18px}.news-list-page .news-items{grid-template-columns:1fr;gap:14px}.news-list-page .news-head{padding:20px 20px 0}.news-list-page .news-body{padding:14px 20px 20px}.news-list-page .buttons{padding:0 20px 18px}.news-list-page .news-item:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.news-list-page .news-item,.news-list-page .read-more{transition:none}.news-list-page .news-item:hover{transform:none}}

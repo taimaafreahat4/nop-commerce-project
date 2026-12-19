@@ -1,0 +1,66 @@
+#forge-chat{--fg-navy:#122d40;--fg-cyan:#69dfeb;--fg-ink:#183347;position:fixed;right:24px;bottom:24px;z-index:1050;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--fg-ink);text-align:start;line-height:1.6}
+#forge-chat *{box-sizing:border-box}
+#forge-chat [hidden]{display:none!important}
+#forge-chat button,#forge-chat input{font:inherit}
+#forge-chat button{cursor:pointer}
+#forge-chat button:focus-visible,#forge-chat a:focus-visible,#forge-chat input:focus-visible{outline:3px solid #239daf;outline-offset:4px}
+#forge-chat svg{display:block;width:24px;height:24px}
+#forge-chat .forge-chat-toggle{display:flex;align-items:center;gap:13px;min-height:76px;padding:11px 18px 11px 12px;border:1px solid #ffffff36;border-radius:23px;background:var(--fg-navy);color:#fff;box-shadow:0 10px 36px #061f3a35,0 0 0 5px #ffffff80;transition:transform .2s,box-shadow .2s}
+#forge-chat .forge-chat-toggle:hover{transform:translateY(-3px);box-shadow:0 16px 42px #061f3a45,0 0 0 5px #69dfeb25}
+#forge-chat .forge-chat-toggle-icon{display:grid;place-items:center;width:48px;height:48px;background:var(--fg-cyan);border-radius:16px;color:#fff}
+#forge-chat .forge-chat-toggle-icon svg{width:35px;height:31px}
+#forge-chat .forge-chat-toggle-copy{display:grid;text-align:start}
+#forge-chat .forge-chat-toggle-copy strong{font-size:15px;font-weight:750;line-height:1.5}
+#forge-chat .forge-chat-toggle-copy small{font-size:11px;color:#bbd8e5;font-weight:400}
+#forge-chat .forge-chat-toggle-spark{color:var(--fg-cyan);font-size:23px;margin-inline-start:8px}
+#forge-chat .forge-chat-panel{position:absolute;right:0;bottom:94px;width:min(408px,calc(100vw - 40px));height:min(620px,calc(100dvh - 140px));display:flex;flex-direction:column;overflow:hidden;background:#f7fafb;border:1px solid #d7e5eb;border-radius:26px;box-shadow:0 24px 85px #07203336;animation:forge-chat-enter .22s ease-out;transform-origin:bottom right}
+#forge-chat .forge-chat-header{display:flex;align-items:center;gap:12px;position:relative;isolation:isolate;padding:23px 20px;background:linear-gradient(125deg,#122d40,#1d4e61);color:#fff;flex-shrink:0;overflow:hidden}
+#forge-chat .forge-chat-header:after{content:"";position:absolute;z-index:-1;width:155px;height:155px;right:-30px;bottom:-115px;transform:rotate(45deg);border:1px solid #69dfeb40;box-shadow:0 0 0 22px #69dfeb09,0 0 0 44px #69dfeb06}
+#forge-chat .forge-chat-avatar{flex-shrink:0;width:49px;height:49px;display:grid;place-items:center;border-radius:16px;background:#ffffff12;border:1px solid #ffffff20;color:var(--fg-cyan)}
+#forge-chat .forge-chat-avatar svg{width:35px;height:30px}
+#forge-chat .forge-chat-kicker{display:block;color:var(--fg-cyan);font-size:9px;letter-spacing:2px;font-weight:700;line-height:1.5}
+#forge-chat .forge-chat-identity{flex:1}
+#forge-chat .forge-chat-header h2{margin:4px 0;font-size:18px;font-weight:700;line-height:1.6;color:#fff}
+#forge-chat .forge-chat-status{display:flex;gap:6px;align-items:center;color:#c8dfe8;font-size:11px}
+#forge-chat .forge-chat-status i{width:6px;height:6px;background:var(--fg-cyan);border-radius:50%}
+#forge-chat .forge-chat-close{display:grid;place-items:center;align-self:flex-start;width:32px;height:32px;padding:7px;border:1px solid #ffffff24;background:#ffffff0c;border-radius:11px;color:#fff}
+#forge-chat .forge-chat-close svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7}
+#forge-chat .forge-chat-messages{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:22px 18px;scrollbar-width:thin;scrollbar-color:#c8dce5 transparent}
+#forge-chat .forge-chat-welcome{padding:2px 3px 18px}
+#forge-chat .forge-chat-overline{font-size:10px;font-weight:650;letter-spacing:.8px;color:#58717f}
+#forge-chat .forge-chat-welcome h3{display:flex;align-items:center;gap:10px;font-size:28px;line-height:1.5;margin:6px 0;color:var(--fg-navy)}
+#forge-chat .forge-chat-welcome h3 span{color:#20a4b5;font-size:25px}
+#forge-chat .forge-chat-welcome p{font-size:14px;line-height:1.9;margin:0 0 18px;color:#526c7c}
+#forge-chat .forge-chat-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#forge-chat .forge-chat-quick button{display:flex;align-items:center;gap:8px;text-align:start;padding:12px 10px;background:#fff;border:1px solid #dfE9ed;border-radius:13px;color:var(--fg-ink);font-size:12px;line-height:1.6;transition:border-color .2s,background .2s}
+#forge-chat .forge-chat-quick button:hover{border-color:#30b5c5;background:#eefbfc}
+#forge-chat .forge-chat-quick b{font-size:17px;color:#168c9b;font-weight:400}
+#forge-chat .forge-chat-message{font-size:13px;white-space:pre-wrap;padding:12px 15px;border-radius:17px;line-height:1.9;margin:12px 0;max-width:92%;overflow-wrap:anywhere}
+#forge-chat .forge-chat-bot{background:#fff;border:1px solid #e1ebef;border-start-start-radius:4px;margin-inline-end:auto}
+#forge-chat .forge-chat-user{background:var(--fg-navy);color:#fff;border-end-end-radius:4px;margin-inline-start:auto}
+#forge-chat .forge-chat-results{display:grid;gap:8px;margin:0 0 18px}
+#forge-chat .forge-chat-card{display:flex;align-items:center;gap:13px;padding:10px;background:#fff;border:1px solid #dce8ed;border-radius:15px;color:var(--fg-ink);text-decoration:none;transition:border-color .2s,transform .2s}
+#forge-chat .forge-chat-card:hover{border-color:#27b3c4;transform:translateY(-2px)}
+#forge-chat .forge-chat-card img{width:66px;height:72px;object-fit:contain;flex-shrink:0;border-radius:9px;background:#f5f7f8}
+#forge-chat .forge-chat-card-info{display:grid;gap:3px;min-width:0;flex:1}
+#forge-chat .forge-chat-card-name{font-size:12px;font-weight:650;line-height:1.5}
+#forge-chat .forge-chat-card-price{font-size:14px;font-weight:750;color:#137e8f}
+#forge-chat .forge-chat-card-link{font-size:10px;color:#657f8e}
+#forge-chat .forge-chat-compose{background:#fff;padding:12px 16px 10px;border-top:1px solid #e3edf1;flex-shrink:0}
+#forge-chat .forge-chat-form{display:flex;gap:8px;align-items:center;background:#f3f7f9;border:1px solid #dce7ec;border-radius:16px;padding:6px}
+#forge-chat .forge-chat-form:focus-within{border-color:#299daf;box-shadow:0 0 0 3px #69dfeb22}
+#forge-chat .forge-chat-form input{flex:1;min-width:0;width:100%;background:none;border:0;padding:9px;outline:none;font-size:13px;color:var(--fg-ink);box-shadow:none}
+#forge-chat .forge-chat-form input::placeholder{color:#6f8491;opacity:1}
+#forge-chat .forge-chat-form button{display:grid;place-items:center;width:39px;height:39px;flex-shrink:0;border:0;border-radius:12px;background:var(--fg-navy);color:var(--fg-cyan)}
+#forge-chat .forge-chat-form button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+#forge-chat .forge-chat-form button:disabled{opacity:.45;cursor:wait}
+#forge-chat .forge-chat-footnote{display:block;text-align:center;color:#8498a4;font-size:9px;margin-top:8px}
+#forge-chat .forge-chat-typing{display:flex;gap:5px;align-items:center;padding:18px;width:65px}
+#forge-chat .forge-chat-typing i{width:5px;height:5px;background:#4a8798;border-radius:50%;animation:forge-chat-dot 1s infinite alternate}
+#forge-chat .forge-chat-typing i:nth-child(2){animation-delay:.2s}
+#forge-chat .forge-chat-typing i:nth-child(3){animation-delay:.4s}
+.forge-totop{bottom:118px!important}
+@keyframes forge-chat-dot{to{opacity:.3;transform:translateY(-3px)}}
+@keyframes forge-chat-enter{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:600px){#forge-chat{right:14px;bottom:14px}#forge-chat .forge-chat-toggle{min-height:62px;border-radius:20px;padding:8px 12px;gap:9px}#forge-chat .forge-chat-toggle-icon{width:40px;height:40px;border-radius:13px}#forge-chat .forge-chat-toggle-copy strong{font-size:13px}#forge-chat .forge-chat-toggle-spark{display:none}#forge-chat .forge-chat-panel{width:calc(100vw - 28px);height:min(610px,calc(100dvh - 105px));bottom:78px;border-radius:22px}#forge-chat .forge-chat-header{padding:18px 16px}.forge-totop{bottom:96px!important}}
+@media(prefers-reduced-motion:reduce){#forge-chat *,#forge-chat *:before,#forge-chat *:after{animation:none!important;transition:none!important}}

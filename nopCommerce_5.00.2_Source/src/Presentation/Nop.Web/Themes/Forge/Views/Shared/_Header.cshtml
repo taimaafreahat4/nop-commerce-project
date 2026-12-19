@@ -1,0 +1,85 @@
+@using Nop.Core
+@using Nop.Core.Domain.Catalog
+@using Nop.Core.Domain.Tax
+@using Nop.Services.Localization
+
+@inject CatalogSettings catalogSettings
+@inject IWorkContext workContext
+@inject ILocalizationService localizationService
+
+@{
+    //Forge: theme texts with English defaults (the companion plugin installs them as Themes.Forge.* resources)
+    var forgeLanguageId = (await workContext.GetWorkingLanguageAsync()).Id;
+    Func<string, string, Task<string>> ForgeText = (key, fallback) =>
+        localizationService.GetResourceAsync("Themes.Forge." + key, forgeLanguageId, false, fallback);
+
+    var forgeAllProducts = await ForgeText("Menu.AllProducts", "All products");
+    var forgeInclTax = await workContext.GetTaxDisplayTypeAsync() == TaxDisplayType.IncludingTax;
+}
+<header class="header">
+    <a class="skip" href="#main">@T("Header.SkipNavigation.Text")</a>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderBefore })
+    @*Forge row 1: top bar on the dark band - contact, plugin text (phone, opening hours), tax switch, currency, language*@
+    <div class="forge-topbar">
+        <div class="forge-container forge-topbar__inner">
+            <div class="forge-topbar__info">
+                <a href="@Url.RouteUrl(NopRouteNames.General.CONTACT_US)"><span class="forge-icon forge-icon--headset" aria-hidden="true"></span>@T("ContactUs")</a>
+                @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "forge_header_topbar" })
+            </div>
+            <div class="header-selectors-wrapper">
+                
+                @await Component.InvokeAsync(typeof(CurrencySelectorViewComponent))
+                @await Component.InvokeAsync(typeof(LanguageSelectorViewComponent))
+                @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderSelectors })
+            </div>
+        </div>
+    </div>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderMiddle })
+    @*Forge row 2: logo, "All products", part-number search, contact / account / wishlist / cart. It keeps the class header-upper:
+      the flyout cart script of HeaderLinks binds to '.header-upper' for #topcartlink and #flyout-cart*@
+    <div class="header-upper header-lower forge-mainbar">
+        <div class="forge-container forge-mainbar__inner">
+            <button type="button" class="forge-menu-button" aria-controls="forge-drawer" aria-expanded="false">
+                <span class="forge-icon forge-icon--menu" aria-hidden="true"></span>
+                <span class="forge-sr">@forgeAllProducts</span>
+            </button>
+            <div class="header-logo">
+                <a class="forge-brand" href="@Url.Content("~/")" aria-label="FORGE home">
+                    <svg viewBox="0 0 48 38" width="44" height="36" aria-hidden="true"><path fill="#56cfe1" d="M1 34 20 3 31 21 37 11 47 34H1Z"/><path fill="#fff" d="m20 3-8 14 8-4 7 5-7-15Z"/></svg>
+                    <span>FORGE<small>SNOW EQUIPMENT</small></span>
+                </a>
+            </div>
+            <button type="button" class="forge-allproducts" aria-controls="forge-drawer" aria-expanded="false">
+                <span class="forge-icon forge-icon--grid" aria-hidden="true"></span>
+                <span class="forge-allproducts__label">@forgeAllProducts</span>
+                <span class="forge-icon forge-icon--chevron-down forge-allproducts__chev" aria-hidden="true"></span>
+            </button>
+            <div role="search" class="search-box store-search-box">
+                @await Component.InvokeAsync(typeof(SearchBoxViewComponent))
+            </div>
+            <div class="header-links-wrapper">
+                @await Component.InvokeAsync(typeof(HeaderLinksViewComponent))
+                @await Component.InvokeAsync(typeof(FlyoutShoppingCartViewComponent))
+            </div>
+        </div>
+    </div>
+    @*Forge row 3: buyer toolbar - only the native pages the store has enabled, a zone for quick-order / quote plugins,
+      and the current tax display type*@
+    <nav class="forge-toolbar" aria-label="Store navigation">
+        <div class="forge-container forge-toolbar__inner">
+            <ul class="forge-toolbar__links">
+                <li><a href="@Url.Content("~/")">@(forgeLanguageId == 2 ? "الرئيسية" : "Home")</a></li>
+                <li><a href="@Url.RouteUrl(NopRouteNames.General.SEARCH)">@(forgeLanguageId == 2 ? "كل المعدات" : "Shop")</a></li>
+                <li><a href="@Url.Content("~/size-guide")">@(forgeLanguageId == 2 ? "دليل المقاسات" : "Size guide")</a></li>
+                @if (catalogSettings.NewProductsEnabled)
+                {
+                    <li><a href="@Url.RouteUrl(NopRouteNames.General.NEW_PRODUCTS)"><span class="forge-icon forge-icon--tag" aria-hidden="true"></span>@(await ForgeText("Toolbar.NewProducts", "New products"))</a></li>
+                }
+            </ul>
+            <div class="forge-toolbar__zone">@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "forge_header_toolbar" })</div>
+            
+        </div>
+    </nav>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderAfter })
+</header>
+
