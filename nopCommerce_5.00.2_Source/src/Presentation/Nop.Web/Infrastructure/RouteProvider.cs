@@ -31,6 +31,18 @@ public partial class RouteProvider : BaseRouteProvider, IRouteProvider
             pattern: $"{lang}",
             defaults: new { controller = "Home", action = "Index" });
 
+        endpointRouteBuilder.MapControllerRoute(name: "Forge.Outfit",
+            pattern: $"{lang}/build-your-outfit",
+            defaults: new { controller = "ForgeOutfit", action = "Index" });
+        foreach (var (path, action) in new (string Path, string Action)[]
+        {
+            ("catalog", "Catalog"), ("quote", "Quote"), ("cart", "AddOutfit"),
+            ("saved", "Saved"), ("saved/save", "Save"), ("saved/{id:guid}/delete", "DeleteSaved")
+        })
+            endpointRouteBuilder.MapControllerRoute(name: $"Forge.Outfit.{action}",
+                pattern: $"{lang}/build-your-outfit/{path}",
+                defaults: new { controller = "ForgeOutfit", action });
+
         //login
         endpointRouteBuilder.MapControllerRoute(name: NopRouteNames.General.LOGIN,
             pattern: $"{lang}/login/",

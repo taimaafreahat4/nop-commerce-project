@@ -11,6 +11,7 @@
 
     //Forge: the theme script (vanilla JS, no dependencies) goes to the footer
     var forgeThemeName = await themeContext.GetWorkingThemeNameAsync();
+    NopHtml.AppendScriptParts(ResourceLocation.Footer, "~/forge-assistant/shop-actions.js");
     NopHtml.AppendScriptParts(ResourceLocation.Footer, $"~/Themes/{forgeThemeName}/Content/js/forge.js");
     NopHtml.AppendScriptParts(ResourceLocation.Footer, $"~/Themes/{forgeThemeName}/Content/js/ski-penguin.js");
 
@@ -60,6 +61,7 @@
     @await Component.InvokeAsync(typeof(FooterViewComponent))
 </div>
 <div id="forge-ski-penguin" aria-hidden="true" hidden></div>
+<div id="forge-chat-shop" hidden data-cart="@Url.RouteUrl(NopRouteNames.General.CART)" data-wishlist="@Url.RouteUrl(NopRouteNames.General.WISHLIST)"></div>
 
 <button type="button" class="forge-totop" hidden>
     <span class="forge-icon forge-icon--arrow-up" aria-hidden="true"></span>

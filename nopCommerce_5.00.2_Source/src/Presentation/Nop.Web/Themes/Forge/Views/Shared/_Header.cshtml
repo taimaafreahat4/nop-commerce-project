@@ -71,6 +71,7 @@
                 <li><a href="@Url.Content("~/")">@(forgeLanguageId == 2 ? "الرئيسية" : "Home")</a></li>
                 <li><a href="@Url.RouteUrl(NopRouteNames.General.SEARCH)">@(forgeLanguageId == 2 ? "كل المعدات" : "Shop")</a></li>
                 <li><a href="@Url.Content("~/size-guide")">@(forgeLanguageId == 2 ? "دليل المقاسات" : "Size guide")</a></li>
+                <li><a href="@Url.RouteUrl("Forge.Outfit")">@(forgeLanguageId == 2 ? "جهّز طقم التزلج" : "Build your outfit")</a></li>
                 @if (catalogSettings.NewProductsEnabled)
                 {
                     <li><a href="@Url.RouteUrl(NopRouteNames.General.NEW_PRODUCTS)"><span class="forge-icon forge-icon--tag" aria-hidden="true"></span>@(await ForgeText("Toolbar.NewProducts", "New products"))</a></li>

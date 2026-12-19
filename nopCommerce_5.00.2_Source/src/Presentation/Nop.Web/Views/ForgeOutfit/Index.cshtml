@@ -1,0 +1,132 @@
+@using Nop.Core
+@inject IWorkContext WorkContext
+@{
+    Layout = "_ColumnsOne";
+    var arabic = (await WorkContext.GetWorkingLanguageAsync()).LanguageCulture.StartsWith("ar");
+    string L(string en, string ar) => arabic ? ar : en;
+    var title = L("Build Your Ski Outfit", "جهّز طقم التزلج");
+    NopHtml.AddTitleParts(title);
+    NopHtml.AppendPageCssClassParts("html-forge-outfit");
+    NopHtml.AppendCssFileParts("~/forge-outfit/studio.css");
+    var slots = new[] {
+        ("jackets", "Jackets", "الجاكيتات", "M7 4 3 7l1 8 3-1v6h10v-6l3 1 1-8-4-3-2 4H9L7 4zm5 4v12"),
+        ("pants", "Snow pants", "بناطيل الثلج", "M6 3h12l2 18h-5l-3-10-3 10H4L6 3zm0 4h12"),
+        ("helmets", "Helmets", "الخوذ", "M4 16V11a8 8 0 1 1 16 0v5h-7v4H8l-4-4z"),
+        ("goggles", "Goggles", "النظارات", "M2 10c0-3 2-4 5-4h10c3 0 5 1 5 4v5c0 2-5 3-7 1l-3-3-3 3c-2 2-7 1-7-1z"),
+        ("gloves", "Gloves", "القفازات", "M7 20 4 12c-1-3 2-4 3-1V5a2 2 0 0 1 4 0v5-7a2 2 0 0 1 4 0v7-5a2 2 0 0 1 4 0v9l-3 6z"),
+        ("boots", "Boots", "الأحذية", "M5 3h10v9l5 3v5H4v-5l1-12zm0 13h15M8 7h7m-7 4h7")
+    };
+}
+<div class="fo-studio" id="forge-outfit" data-api="@Url.RouteUrl("Forge.Outfit")" data-lang="@(arabic ? "ar" : "en")"
+     data-cart="@Url.RouteUrl(NopRouteNames.General.CART)">
+    @Html.AntiForgeryToken()
+    <header class="fo-intro">
+        <div>
+            <p class="fo-kicker">FORGE OUTFIT STUDIO</p>
+            <h1>@title</h1>
+            <p class="fo-lead">@L("Create your look. Own the mountain.", "اختَر تجهيزك للمغامرة القادمة.")</p>
+        </div>
+        <button type="button" class="fo-outline" data-action="saved">@L("Saved outfits", "الأطقم المحفوظة")</button>
+    </header>
+
+    <div class="fo-workspace">
+        <section class="fo-catalog" aria-labelledby="fo-catalog-title">
+            <header class="fo-panel-head">
+                <h2 id="fo-catalog-title">@L("Explore the gear", "اختَر معداتك")</h2>
+                <span id="fo-results" aria-live="polite"></span>
+            </header>
+            <button class="fo-outline fo-show-fit" type="button" data-action="show-fit" hidden>@L("See your outfit on the model", "شوف طقمك على النموذج")</button>
+            <div class="fo-tabs" aria-label="@L("Outfit categories", "أقسام الطقم")">
+                @foreach (var (key, en, ar, icon) in slots)
+                {
+                    <button type="button" class="fo-tab" data-slot="@key" data-label="@L(en, ar)" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="@icon"/></svg>
+                        <span>@L(en, ar)</span><small data-count></small><span class="fo-tab-check" aria-hidden="true">✓</span>
+                    </button>
+                }
+            </div>
+            <div class="fo-controls">
+                <label class="fo-field fo-search"><span>@L("Search products", "ابحث في المنتجات")</span>
+                    <input type="search" id="fo-search" placeholder="@L("Name or description", "الاسم أو الوصف")" maxlength="100"/>
+                </label>
+                <label class="fo-field"><span>@L("Sort", "رتّب")</span>
+                    <select id="fo-sort">
+                        <option value="low">@L("Price ↑", "السعر تصاعديًا")</option>
+                        <option value="high">@L("Price ↓", "السعر تنازليًا")</option>
+                        <option value="new">@L("Newest", "الأحدث")</option>
+                        <option value="rated">@L("Top rated", "الأعلى تقييمًا")</option>
+                    </select>
+                </label>
+            </div>
+            <details class="fo-filters">
+                <summary>@L("Filters", "التصفية")</summary>
+                <div class="fo-filter-fields">
+                    <label class="fo-field"><span>@L("Minimum price", "أقل سعر")</span><input id="fo-min" type="number" min="0" inputmode="decimal" step=".001"/></label>
+                    <label class="fo-field"><span>@L("Maximum price", "أعلى سعر")</span><input id="fo-max" type="number" min="0" inputmode="decimal" step=".001"/></label>
+                    <label class="fo-field" id="fo-brand-field" hidden><span>@L("Brand", "العلامة")</span><select id="fo-brand"></select></label>
+                    <label class="fo-field" id="fo-size-field" hidden><span>@L("Size", "المقاس")</span><select id="fo-size"></select></label>
+                    <label class="fo-field" id="fo-color-field" hidden><span>@L("Color", "اللون")</span><select id="fo-color"></select></label>
+                    <label class="fo-stock"><input id="fo-available" type="checkbox" /> @L("Available only", "المتوفر فقط")</label>
+                </div>
+            </details>
+            <div id="fo-products" class="fo-products" aria-busy="true">
+                <p class="fo-empty">@L("Loading the store catalog…", "جاري تحميل كتالوج المتجر…")</p>
+            </div>
+        </section>
+
+        <section class="fo-preview" aria-labelledby="fo-preview-title">
+            <header><p class="fo-kicker">@L("Outfit board", "لوحة التجهيز")</p><h2 id="fo-preview-title">@L("Your mountain look", "طقمك للمغامرة")</h2></header>
+            <div class="fo-model">
+                <div class="fo-figure">
+                    <img src="~/forge-outfit/skier-model.webp" class="fo-mannequin" alt="" width="480" height="720" fetchpriority="high" asp-append-version="true"/>
+                    <canvas id="fo-wearing" width="480" height="720" aria-hidden="true"></canvas>
+                </div>
+            </div>
+            <div class="fo-progress">
+                <div id="fo-pins" class="fo-pins" role="group" aria-label="@L("Change outfit pieces", "تغيير قطع الطقم")"></div>
+                <div><strong id="fo-progress-label">@L("0 of 6 categories", "٠ من ٦ أقسام")</strong><span id="fo-percent">0%</span></div>
+                <progress id="fo-progress" value="0" max="6" aria-label="@L("Outfit progress", "اكتمال الطقم")"></progress>
+                <p>@L("Visual preview on a standard model. Use the size guide for measurements.", "معاينة على نموذج عرض. راجع دليل المقاسات لاختيار قياسك.")</p>
+                <p id="fo-fit-status" role="status" hidden></p>
+            </div>
+        </section>
+
+        <aside class="fo-summary" aria-labelledby="fo-summary-title">
+            <header class="fo-panel-head"><h2 id="fo-summary-title">@L("My outfit", "طقمي")</h2><span id="fo-count"></span></header>
+            <label class="fo-field fo-budget"><span>@L("Budget (optional)", "الميزانية (اختياري)")</span>
+                <div><input id="fo-budget" type="number" min="0.01" inputmode="decimal" step=".001" placeholder="100"/><b id="fo-currency"></b></div>
+            </label>
+            <div class="fo-mascot"><img src="~/forge-assistant/penguin.png" alt="" width="60" height="60"/><p id="fo-message" role="status">@L("Ready to create your winter look?", "جاهز تجهّز طقمك للثلج؟")</p></div>
+            <details class="fo-outfit-details" open>
+                <summary>@L("Selected items", "القطع المختارة")</summary>
+                <div id="fo-items"></div>
+            </details>
+            <dl class="fo-totals">
+                <div><dt>@L("Products", "مجموع المنتجات")</dt><dd id="fo-subtotal">—</dd></div>
+                <div id="fo-saving-row" hidden><dt>@L("Product discounts", "خصومات المنتجات")</dt><dd id="fo-saving"></dd></div>
+                <div class="fo-total"><dt>@L("Outfit total", "إجمالي الطقم")</dt><dd id="fo-total">—</dd></div>
+                <div id="fo-budget-row" hidden><dt id="fo-budget-label"></dt><dd id="fo-balance"></dd></div>
+            </dl>
+            <p class="fo-note">@L("Shipping and order discounts are calculated in the cart.", "الشحن وخصومات الطلب بتنحسب بالسلة.")</p>
+            <button type="button" class="fo-primary fo-buy" data-action="review" disabled>@L("Add complete outfit to cart", "أضف الطقم كاملًا إلى السلة")</button>
+            <div class="fo-actions">
+                <button type="button" data-action="save" disabled>@L("Save", "حفظ")</button>
+                <button type="button" data-action="share" disabled>@L("Share", "مشاركة")</button>
+                <button type="button" data-action="clear" disabled>@L("Clear", "مسح")</button>
+            </div>
+        </aside>
+    </div>
+    <section class="fo-recommend" aria-labelledby="fo-recommend-title">
+        <header class="fo-panel-head"><h2 id="fo-recommend-title">@L("Complete your look", "كمّل طقمك")</h2><span id="fo-recommend-note"></span></header>
+        <div id="fo-recommendations" class="fo-recommendations"></div>
+    </section>
+    <button type="button" class="fo-primary fo-mobile-buy" data-action="review" hidden>
+        <span>@L("Review outfit", "راجع الطقم")</span><b id="fo-mobile-total"></b>
+    </button>
+    <dialog id="fo-dialog" class="fo-dialog">
+        <div class="fo-dialog-head"><h2 id="fo-dialog-title"></h2><button type="button" class="fo-close" data-action="close" aria-label="@L("Close", "إغلاق")">×</button></div>
+        <div id="fo-dialog-body"></div>
+    </dialog>
+</div>
+<script src="~/forge-outfit/try-on.js" asp-append-version="true" asp-location="Footer"></script>
+<script src="~/forge-outfit/studio.js" asp-append-version="true" asp-location="Footer"></script>

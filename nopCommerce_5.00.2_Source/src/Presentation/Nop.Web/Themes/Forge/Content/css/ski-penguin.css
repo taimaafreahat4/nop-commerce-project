@@ -1,26 +1,141 @@
-/* Reference-image mascot: shared square framing for both poses. */
-#forge-ski-penguin{position:fixed;top:0;left:0;width:150px;z-index:995;pointer-events:none!important;user-select:none;will-change:transform;contain:layout style;direction:ltr}
-#forge-ski-penguin[hidden]{display:none}
-.ski-penguin-art{transform:rotate(var(--ski-lean,0deg));filter:drop-shadow(0 4px 3px #12303f22)}
-.ski-sprite{position:relative;width:100%;aspect-ratio:1;transform:scaleX(var(--ski-face,1));transform-origin:50% 85%}
-.ski-sprite img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;max-width:none;pointer-events:none}
-.ski-grumpy-image,.ski-flying-pole{visibility:hidden}
-.ski-flying-pole-left{clip-path:polygon(19% 51%,25% 52%,19% 64%,10% 87%,2% 87%,2% 78%,7% 77%,16% 61%);transform-origin:20% 56%}
-.ski-flying-pole-right{clip-path:polygon(68% 32%,76% 33%,97% 39%,98% 46%,91% 46%,90% 42%,71% 37%,68% 36%);transform-origin:71% 34%}
-.ski-powder{position:absolute;left:18%;bottom:6%;width:60%;height:15%;opacity:0;background:radial-gradient(ellipse at 30% 70%,#edfcffb0,transparent 65%);filter:blur(2px);transform-origin:center}
-.is-moving .ski-powder{opacity:.7}
-.ski-penguin-caption{position:absolute;bottom:100%;left:0;width:max-content;max-width:160px;padding:9px 12px;border-radius:13px 13px 13px 3px;background:#fff;color:#16384e;border:1px solid #c5e8ef;box-shadow:0 6px 16px #102e3c14;font:700 11px/1.5 Arial,sans-serif;text-align:center;opacity:0;transform:translateY(7px);transition:opacity .3s,transform .3s}
-[data-state="braking"] .ski-sprite{animation:ski-reference-brake .7s ease-out both}
-[data-state="braking"] .ski-powder{animation:ski-reference-powder .7s ease-out both}
-[data-state="grumpy"] .ski-riding-image{visibility:hidden}
-[data-state="grumpy"] .ski-grumpy-image{visibility:visible;animation:ski-reference-sulk .75s ease-in-out .15s both}
-[data-state="grumpy"] .ski-flying-pole-left{visibility:visible;animation:ski-reference-throw-left .9s ease-in forwards}
-[data-state="grumpy"] .ski-flying-pole-right{visibility:visible;animation:ski-reference-throw-right .9s ease-in forwards}
-[data-state="grumpy"] .ski-penguin-caption{opacity:1;transform:translateY(0);transition-delay:.75s}
-@keyframes ski-reference-brake{0%{transform:scaleX(1) rotate(0)}35%{transform:rotate(-14deg) translateY(3px)}65%{transform:rotate(7deg)}100%{transform:rotate(0)}}
-@keyframes ski-reference-powder{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translate(-14px,0) scale(1.8)}}
-@keyframes ski-reference-throw-left{0%{transform:translate(0,0) rotate(0);opacity:1}45%{transform:translate(-8%,-30%) rotate(-105deg);opacity:1}100%{transform:translate(-14%,35%) rotate(-240deg);opacity:0}}
-@keyframes ski-reference-throw-right{0%{transform:translate(0,0) rotate(0);opacity:1}45%{transform:translate(15%,-38%) rotate(100deg);opacity:1}100%{transform:translate(26%,35%) rotate(240deg);opacity:0}}
-@keyframes ski-reference-sulk{0%,100%{transform:translateY(2px) rotate(0)}25%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}75%{transform:rotate(-3deg)}}
-@media(max-width:600px){.ski-penguin-caption{font-size:10px;max-width:130px;padding:6px 8px}}
-@media(prefers-reduced-motion:reduce){#forge-ski-penguin{display:none!important}}
+/* The canvas is decorative. The trail and mascot leave links and scrolling available. */
+#forge-snow-run,
+#forge-ski-penguin {
+  position: fixed;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+#forge-snow-run {
+  width: 100%;
+  height: 100dvh;
+  z-index: 45;
+}
+
+#forge-ski-penguin {
+  width: 163px;
+  z-index: 49;
+  direction: ltr;
+  contain: layout style;
+}
+
+#forge-snow-run[hidden],
+#forge-ski-penguin[hidden] {
+  display: none;
+}
+
+.forge-ski-runway {
+  height: clamp(115px, 9vw, 155px);
+}
+
+.forge-footer-v2:has(> .forge-ski-runway) .forge-footer-bottom {
+  padding-block-end: 22px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-page .forge-home-benefits {
+    padding-inline: clamp(45px, 5.6vw, 90px);
+  }
+
+  .forge-footer-v2:has(> .forge-ski-runway) .forge-footer-inner {
+    padding-inline: clamp(36px, 3.6vw, 60px);
+  }
+}
+
+.forge-ski-sprite {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  transform: rotate(var(--ski-lean, 0deg)) scaleX(var(--ski-facing, 1));
+  transform-origin: 50% 91%;
+  filter: drop-shadow(0 4px 4px rgb(9 47 71 / 23%));
+}
+
+.forge-ski-pose {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  display: block;
+  visibility: hidden;
+}
+
+[data-pose="ride"] > .forge-ski-sprite > [data-pose="ride"],
+[data-pose="sulk"] > .forge-ski-sprite > [data-pose="sulk"],
+[data-pose="clap-open"] > .forge-ski-sprite > [data-pose="clap-open"],
+[data-pose="clap-closed"] > .forge-ski-sprite > [data-pose="clap-closed"] {
+  visibility: visible;
+}
+
+.ski-penguin-caption {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  max-width: min(180px, 58vw);
+  width: max-content;
+  padding: .55rem .78rem;
+  border: 1px solid #a9d8ef;
+  border-radius: 12px;
+  background: #f5fbff;
+  color: #123749;
+  box-shadow: 0 6px 18px rgb(4 28 47 / 20%);
+  font-size: .8rem;
+  font-weight: 750;
+  line-height: 1.35;
+  text-align: center;
+  opacity: 0;
+  transform: translate(-50%, -70%) scale(.88);
+  transition: opacity .22s ease, transform .28s cubic-bezier(.2, .8, .3, 1.2);
+}
+
+.ski-penguin-caption::after {
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 4px);
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-right: 1px solid #a9d8ef;
+  border-bottom: 1px solid #a9d8ef;
+  background: inherit;
+  transform: rotate(45deg);
+  content: "";
+}
+
+[data-scene="grumpy"] .ski-penguin-caption,
+[data-scene="clap"] .ski-penguin-caption {
+  opacity: 1;
+  transform: translate(-50%, -100%) scale(1);
+}
+
+[data-scene="clap"] .ski-penguin-caption {
+  color: #154556;
+  background: #d9f8ff;
+}
+
+@media (max-width: 600px) {
+  .ski-penguin-caption {
+    padding: .42rem .56rem;
+    font-size: .72rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #forge-snow-run,
+  #forge-ski-penguin,
+  .forge-ski-runway {
+    display: none;
+  }
+
+  .forge-footer-v2:has(> .forge-ski-runway) .forge-footer-bottom {
+    padding-block-end: 76px;
+  }
+}
+
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .forge-footer-v2:has(> .forge-ski-runway) .forge-footer-bottom {
+    padding-block-end: 106px;
+  }
+}

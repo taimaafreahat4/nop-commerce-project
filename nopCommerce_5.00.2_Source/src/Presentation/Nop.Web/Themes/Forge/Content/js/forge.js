@@ -444,7 +444,7 @@
     trigger.setAttribute('aria-label',ar?'افتح مساعد FORGE':'Open FORGE shopping assistant');
     const name=root.querySelector('#mccs-ai-name');if(name)name.textContent=ar?'مرشد FORGE':'FORGE Mountain Guide';
     const greeting=root.querySelector('[data-mccs-greeting="1"]');
-    if(greeting)greeting.textContent=ar?'أهلًا! أنا مرشد FORGE 🐧 اسألني عن المعدات والمقاسات والشحن.':'Hi! I’m your FORGE guide 🐧 Ask me about gear, sizing and delivery.';
+    if(greeting)greeting.textContent=ar?'أهلًا! أنا مرشد FORGE 🐧 اسألني عن المعدات أو اطلب مني أضيف قطعة للسلة أو المفضّلة.':'Hi! I’m your FORGE guide 🐧 Ask me about gear or tell me what to add to your cart or wishlist.';
     return true;
   }
   function scan(){
@@ -633,7 +633,10 @@
         return link;
     }
 
+    let shopping;
+
     function gallery(products, ar, heading) {
+        shopping?.remember(products);
         const section = element('section', 'forge-visual-results');
         section.dir = ar ? 'rtl' : 'ltr';
         section.setAttribute('aria-label', heading);
@@ -667,7 +670,9 @@
             checkbox.addEventListener('change', () => { if (checkbox.checked) chosen.set(product.id, product); else chosen.delete(product.id); updateCompare(); });
             controls.set(product.id, checkbox);
             label.append(checkbox, document.createTextNode(localize(ar, 'Compare', 'قارن')));
-            card.append(picture, title, element('b', 'forge-visual-price', product.price), productLink(product, ar), label); grid.append(card);
+            card.append(picture, title, element('b', 'forge-visual-price', product.price), productLink(product, ar), label);
+            if (shopping) card.append(shopping.buttons(product, ar));
+            grid.append(card);
         }
         section.append(grid, status, comparison);
         return section;
@@ -728,11 +733,16 @@
             @media(max-width:340px){.forge-visual-grid{grid-template-columns:1fr}.forge-visual-finder{grid-template-columns:1fr}}
         `;
         root.append(style); finder(form, messages);
+        shopping = typeof createForgeChatShopping === 'function' ? createForgeChatShopping({
+            root, form, messages, catalog, pageArabic,
+            suggest: (products, question) => selectProducts(products, question, '', ''),
+        }) : null;
         const completed = new WeakSet(); let timer;
         function scan() {
             const list = Array.from(messages.querySelectorAll('.mccs-message'));
             let lastQuestion = '', previousQuestion = '';
             for (const message of list) {
+                if (message.hasAttribute('data-forge-shop')) continue;
                 if (message.classList.contains('mccs-sent')) {
                     previousQuestion = lastQuestion; lastQuestion = message.textContent.trim(); continue;
                 }

@@ -1,0 +1,36 @@
+@using Nop.Core.Domain.Catalog
+@using Nop.Core.Domain.Orders
+@using System.Text.Json
+@model ProductDetailsModel
+@{
+    string AddUrl(ShoppingCartType type) => Url.RouteUrl(NopRouteNames.Ajax.ADD_PRODUCT_TO_CART_DETAILS,
+        new { productId = Model.Id, shoppingCartTypeId = (int)type });
+
+    var buy = Model.AddToCart;
+    var supported = !buy.CustomerEntersPrice && !Model.IsRental && !Model.GiftCard.IsGiftCard &&
+        Model.ProductAttributes.All(attribute => !attribute.HasCondition &&
+            (attribute.AttributeControlType is AttributeControlType.DropdownList or AttributeControlType.RadioList or
+                AttributeControlType.ColorSquares or AttributeControlType.ImageSquares or AttributeControlType.Checkboxes or
+                AttributeControlType.ReadonlyCheckboxes) &&
+            attribute.Values.All(value => !value.CustomerEntersQty));
+    var product = new
+    {
+        id = Model.Id,
+        supported,
+        price = Model.ProductPrice.Price,
+        cart = !buy.DisableBuyButton ? AddUrl(ShoppingCartType.ShoppingCart) : null,
+        wishlist = !buy.DisableWishlistButton ? AddUrl(ShoppingCartType.Wishlist) : null,
+        quantity = buy.EnteredQuantity,
+        quantities = buy.AllowedQuantities.Select(value => value.Value),
+        options = Model.ProductAttributes.Where(attribute => attribute.AttributeControlType != AttributeControlType.ReadonlyCheckboxes)
+            .Select(attribute => new
+            {
+                id = attribute.Id,
+                label = attribute.Name,
+                required = attribute.IsRequired,
+                multiple = attribute.AttributeControlType == AttributeControlType.Checkboxes,
+                values = attribute.Values.Select(value => new { id = value.Id, label = value.Name, adjustment = value.PriceAdjustment })
+            })
+    };
+}
+<template id="forge-chat-product" data-options="@JsonSerializer.Serialize(product)"></template>
