@@ -196,10 +196,10 @@ public class PayPalCommercePaymentMethod : BasePlugin, IPaymentMethod, IWidgetPl
     /// A task that represents the asynchronous operation
     /// The task result contains true - hide; false - display.
     /// </returns>
-    public Task<bool> HidePaymentMethodAsync(IList<ShoppingCartItem> cart)
+    public async Task<bool> HidePaymentMethodAsync(IList<ShoppingCartItem> cart)
     {
-        var notConnected = !PayPalCommerceServiceManager.IsConnected(_settings);
-        return Task.FromResult(notConnected);
+        return !PayPalCommerceServiceManager.IsConnected(_settings) &&
+            !await _serviceManager.IsLocalSandboxCheckoutAsync(_settings);
     }
 
     /// <summary>

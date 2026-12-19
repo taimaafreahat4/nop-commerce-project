@@ -28,7 +28,9 @@ dotnet run --project .\src\Presentation\Nop.Web --no-launch-profile --urls https
 
 ## الدفع
 
-PayPal Commerce مفعّل بوضع Sandbox، ويوجد خيار Check / Money Order احتياطي. من Configuration > Payment methods افتح Configure أمام PayPal Commerce، ثم أدخل بيانات تطبيق Sandbox الخاصة بك. من [PayPal Developer Dashboard](https://developer.paypal.com/dashboard/) أنشئ حسابي Sandbox من نوع Business وPersonal، وأنشئ تطبيق REST تحت Sandbox للحصول على Client ID وSecret. استخدم حساب Personal التجريبي عند الدفع. لا تستخدم بيانات Live أثناء الاختبار. بعد اكتمال الدفع راجع Sales > Orders وحالة الدفع.
+من Configuration > PayPal Commerce > Configuration، فعّل **Use sandbox**، واختر **Capture**، وأدخل Client ID وSecret وMerchant ID لتطبيق التاجر التجريبي من [PayPal Developer Dashboard](https://developer.paypal.com/dashboard/). أدخل البيانات في لوحة إدارة نسختك المحلية. عند الدفع استخدم حساب مشتري من نوع Personal ضمن Sandbox.
+
+لتجربة الدفع على الجهاز نفسه، شغّل المشروع في وضع Development عبر HTTPS واضبط رابط المتجر في Configuration > Stores ليطابق عنوان التشغيل المحلي. استخدم زر PayPal العادي في صفحة الدفع، وأوقف Apple Pay وGoogle Pay وحقول البطاقات والطرق البديلة وVault في هذا الاختبار. تم التحقق من الوصول من سلة FORGE إلى صفحة المشتري في PayPal Sandbox. بعد موافقة المشتري، راجع حالة الطلب في **Sales > Orders**. إشعارات الدفع التلقائية تحتاج رابطاً عاماً للإضافة وإعداد Webhook.
 
 الدفع كضيف متاح. الشحن القياسي 3 JOD ومجاني للطلبات فوق 50 JOD. موفر الضرائب معطّل لهذا العرض. إعداد البريد وإرسال الإشعارات يحتاجان حساب SMTP صالحاً من Configuration > Email accounts.
 
@@ -65,4 +67,4 @@ Remove-Item Env:FORGE_CONTENT_SEED
 
 تعديلات الواجهة في `Themes\Forge`، والصور في `ForgeImages`، والمساعد في `Controllers\ForgeAssistantController.cs` و`Areas\Admin\Controllers\ForgeAssistantAdminController.cs` و`wwwroot\forge-assistant`. أدوات التهيئة في `Infrastructure\ForgeCatalogSeed.cs` و`Infrastructure\ForgeContentSeed.cs` تحت Nop.Web.
 
-راجع `TEST-REPORT.md` لنتائج الاختبار و`FORGE-Presentation.pptx` للعرض ذي السبع شرائح. يتوفر مخطط العرض في `PRESENTATION-OUTLINE.md`.
+يتوفر [عرض FORGE بصيغة HTML](FORGE-Presentation.html) باللغة الإنجليزية. نزّل الملف وافتحه في المتصفح. يتوفر أيضاً العرض بصيغة PowerPoint في `FORGE-Presentation.pptx` وتقرير الاختبار في `TEST-REPORT.md`.

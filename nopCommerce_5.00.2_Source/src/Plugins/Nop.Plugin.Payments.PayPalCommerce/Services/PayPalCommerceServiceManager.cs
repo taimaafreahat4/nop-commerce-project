@@ -1,7 +1,9 @@
 ﻿using System.Globalization;
 using System.Security.Cryptography;
 using System.Text;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.Extensions.Hosting;
 using Newtonsoft.Json;
 using Nop.Core;
 using Nop.Core.Caching;
@@ -42,6 +44,7 @@ using Nop.Services.Stores;
 using Nop.Services.Tax;
 using Nop.Web.Framework.Mvc.Routing;
 using Address = Nop.Plugin.Payments.PayPalCommerce.Services.Api.Models.Address;
+using IPAddress = System.Net.IPAddress;
 using NopAddress = Nop.Core.Domain.Common.Address;
 using NopOrder = Nop.Core.Domain.Orders.Order;
 using NopShippingOption = Nop.Core.Domain.Shipping.ShippingOption;
@@ -65,6 +68,8 @@ public class PayPalCommerceServiceManager
     private readonly ICurrencyService _currencyService;
     private readonly ICustomerService _customerService;
     private readonly IGenericAttributeService _genericAttributeService;
+    private readonly IHostEnvironment _hostEnvironment;
+    private readonly IHttpContextAccessor _httpContextAccessor;
     private readonly ILocalizationService _localizationService;
     private readonly ILogger _logger;
     private readonly INopUrlHelper _nopUrlHelper;
@@ -105,6 +110,8 @@ public class PayPalCommerceServiceManager
         ICurrencyService currencyService,
         ICustomerService customerService,
         IGenericAttributeService genericAttributeService,
+        IHostEnvironment hostEnvironment,
+        IHttpContextAccessor httpContextAccessor,
         ILocalizationService localizationService,
         ILogger logger,
         INopUrlHelper nopUrlHelper,
@@ -141,6 +148,8 @@ public class PayPalCommerceServiceManager
         _currencyService = currencyService;
         _customerService = customerService;
         _genericAttributeService = genericAttributeService;
+        _hostEnvironment = hostEnvironment;
+        _httpContextAccessor = httpContextAccessor;
         _localizationService = localizationService;
         _logger = logger;
         _nopUrlHelper = nopUrlHelper;
@@ -486,6 +495,12 @@ public class PayPalCommerceServiceManager
             //PayPal doesn't currently support WebP images
             var ext = await _pictureService.GetFileExtensionFromMimeTypeAsync(picture?.MimeType);
             var (imageUrl, _) = ext != "webp" ? await _pictureService.GetPictureUrlAsync(picture) : default;
+
+            // These optional links must be usable by PayPal, which cannot reach loopback addresses.
+            if (Uri.TryCreate(url, UriKind.Absolute, out var productUri) && productUri.IsLoopback)
+                url = null;
+            if (Uri.TryCreate(imageUrl, UriKind.Absolute, out var imageUri) && imageUri.IsLoopback)
+                imageUrl = null;
 
             var (itemSubTotal, itemDiscount, _, _) = await _shoppingCartService.GetSubTotalAsync(item, true);
             var unitPrice = itemSubTotal / item.Quantity;
@@ -1164,6 +1179,30 @@ public class PayPalCommerceServiceManager
     }
 
     /// <summary>
+    /// Allows immediate PayPal Sandbox capture on the development machine.
+    /// The Orders API still verifies approval and capture. Incoming notifications
+    /// still require a registered webhook.
+    /// </summary>
+    internal async Task<bool> IsLocalSandboxCheckoutAsync(PayPalCommerceSettings settings)
+    {
+        if (!IsConfigured(settings) || !settings.UseSandbox || !_hostEnvironment.IsDevelopment() ||
+            settings.PaymentType != Domain.PaymentType.Capture || string.IsNullOrWhiteSpace(settings.MerchantId) ||
+            settings.UseCardFields || settings.UseApplePay || settings.UseGooglePay ||
+            settings.UseAlternativePayments || settings.UseVault)
+            return false;
+
+        var context = _httpContextAccessor.HttpContext;
+        if (context is null || !context.Request.IsHttps ||
+            context.Connection.RemoteIpAddress is not { } remoteAddress || !IPAddress.IsLoopback(remoteAddress) ||
+            !Uri.TryCreate($"https://{context.Request.Host}", UriKind.Absolute, out var requestUrl) || !requestUrl.IsLoopback)
+            return false;
+
+        var store = await _storeContext.GetCurrentStoreAsync();
+        return Uri.TryCreate(store.Url, UriKind.Absolute, out var storeUrl) &&
+            storeUrl.Scheme == Uri.UriSchemeHttps && storeUrl.IsLoopback && storeUrl.Port == requestUrl.Port;
+    }
+
+    /// <summary>
     /// Check whether the plugin is configured, connected and active
     /// </summary>
     /// <param name="settings">Plugin settings</param>
@@ -1171,9 +1210,9 @@ public class PayPalCommerceServiceManager
     /// A task that represents the asynchronous operation
     /// The task result contains the check result; plugin instance
     /// </returns>
-    public async Task<(bool Active, IPaymentMethod paymentMethod)> IsActiveAsync(PayPalCommerceSettings settings)
+    public async Task<(bool Active, IPaymentMethod paymentMethod)> IsActiveAsync(PayPalCommerceSettings settings, bool allowLocalSandboxCheckout = false)
     {
-        if (!IsConnected(settings))
+        if (!IsConnected(settings) && (!allowLocalSandboxCheckout || !await IsLocalSandboxCheckoutAsync(settings)))
             return (false, null);
 
         var customer = await _workContext.GetCurrentCustomerAsync();

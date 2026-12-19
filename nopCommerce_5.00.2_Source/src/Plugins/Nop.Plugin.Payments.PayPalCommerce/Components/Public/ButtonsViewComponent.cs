@@ -55,7 +55,7 @@ public class ButtonsViewComponent : NopViewComponent
     /// </returns>
     public async Task<IViewComponentResult> InvokeAsync(string widgetZone, object additionalData)
     {
-        var (active, _) = await _serviceManager.IsActiveAsync(_settings);
+        var (active, _) = await _serviceManager.IsActiveAsync(_settings, allowLocalSandboxCheckout: widgetZone == "paypal_payment_info");
         if (!active)
             return Content(string.Empty);
 
