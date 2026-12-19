@@ -42,6 +42,20 @@
     }, { rootMargin: '120px 0px 0px 0px' }).observe(sentinel);
   }
 
+  function initToolbar() {
+    var list = $('.forge-toolbar__links');
+    var current = list && $('[aria-current="page"]', list);
+    if (!current) return;
+    function reveal() {
+      var viewport = list.getBoundingClientRect(), link = current.getBoundingClientRect();
+      var distance = link.left < viewport.left ? link.left - viewport.left - 6
+        : link.right > viewport.right ? link.right - viewport.right + 6 : 0;
+      if (distance) list.scrollBy({ left: distance, behavior: 'instant' });
+    }
+    requestAnimationFrame(reveal);
+    if ('ResizeObserver' in window) new ResizeObserver(reveal).observe(list);
+  }
+
   /* ---------- "All products": department panel (desktop) and drawer (mobile) ---------- */
   var menuApi = { open: function () {}, close: function () {} };
   function initDrawer() {
@@ -62,6 +76,7 @@
         var c = doc.createElement('a');
         c.href = a.getAttribute('href');
         c.className = a.className.replace(/\bforge-hl__btn\b/, '').trim();
+        if (a.hasAttribute('aria-current')) c.setAttribute('aria-current', a.getAttribute('aria-current'));
         var icon = a.querySelector('.forge-icon');
         if (icon) c.appendChild(icon.cloneNode(false));
         var label = a.querySelector('.forge-hl__label, .wishlist-label, .inbox-label');
@@ -395,7 +410,7 @@
   }
 
   function init() {
-    [initSticky, initDrawer, initMenu, initCounters, initToTop, initSteppers, initTiers, initCatBand, initCopy, initBuyBar, initStickyBuyBox, initSpeedTabLinks].forEach(function (fn) {
+    [initSticky, initToolbar, initDrawer, initMenu, initCounters, initToTop, initSteppers, initTiers, initCatBand, initCopy, initBuyBar, initStickyBuyBox, initSpeedTabLinks].forEach(function (fn) {
       try { fn(); } catch (err) { if (window.console) console.warn('Forge:', err); }
     });
   }

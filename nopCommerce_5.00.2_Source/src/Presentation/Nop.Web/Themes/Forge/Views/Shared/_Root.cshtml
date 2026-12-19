@@ -68,4 +68,8 @@
     <span class="forge-sr">@forgeBackToTop</span>
 </button>
 @await Component.InvokeAsync(typeof(EuCookieLawViewComponent))
+@if (Context.Request.Path.Value?.Contains("checkout", StringComparison.OrdinalIgnoreCase) != true)
+{
+    @await Html.PartialAsync("_ForgeWheel")
+}
 @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.BodyEndHtmlTagBefore })

@@ -1,5 +1,6 @@
 @using Nop.Core
 @inject IWorkContext WorkContext
+@inject Microsoft.AspNetCore.Mvc.ViewFeatures.IFileVersionProvider FileVersions
 @{
     Layout = "_ColumnsOne";
     var arabic = (await WorkContext.GetWorkingLanguageAsync()).LanguageCulture.StartsWith("ar");
@@ -18,7 +19,8 @@
     };
 }
 <div class="fo-studio" id="forge-outfit" data-api="@Url.RouteUrl("Forge.Outfit")" data-lang="@(arabic ? "ar" : "en")"
-     data-cart="@Url.RouteUrl(NopRouteNames.General.CART)">
+     data-cart="@Url.RouteUrl(NopRouteNames.General.CART)"
+     data-fitting="@FileVersions.AddFileVersionToPath(Context.Request.PathBase, Url.Content("~/forge-outfit/fitting-room.js"))">
     @Html.AntiForgeryToken()
     <header class="fo-intro">
         <div>
@@ -75,19 +77,30 @@
         </section>
 
         <section class="fo-preview" aria-labelledby="fo-preview-title">
-            <header><p class="fo-kicker">@L("Outfit board", "لوحة التجهيز")</p><h2 id="fo-preview-title">@L("Your mountain look", "طقمك للمغامرة")</h2></header>
+            <header><h2 id="fo-preview-title">@L("3D fitting room", "غرفة القياس ثلاثية الأبعاد")</h2></header>
             <div class="fo-model">
                 <div class="fo-figure">
-                    <img src="~/forge-outfit/skier-model.webp" class="fo-mannequin" alt="" width="480" height="720" fetchpriority="high" asp-append-version="true"/>
-                    <canvas id="fo-wearing" width="480" height="720" aria-hidden="true"></canvas>
+                    <img src="~/forge-outfit/skier-model.webp" class="fo-mannequin" alt="" width="480" height="720" asp-append-version="true"/>
+                </div>
+                <div id="fo-3d" role="img" aria-label="@L("Rotatable 3D fitting mannequin", "نموذج قياس ثلاثي الأبعاد قابل للدوران")" hidden></div>
+                <div class="fo-room-tools" id="fo-room-tools" hidden>
+                    <div role="group" aria-label="@L("View angle", "زاوية العرض")">
+                        <button type="button" data-angle="front" aria-pressed="true">@L("Front", "أمام")</button>
+                        <button type="button" data-angle="back" aria-pressed="false">@L("Back", "خلف")</button>
+                        <button type="button" data-angle="left" aria-pressed="false">@L("Left", "يسار")</button>
+                        <button type="button" data-angle="right" aria-pressed="false">@L("Right", "يمين")</button>
+                    </div>
+                    <div role="group" aria-label="@L("Zoom", "التقريب")">
+                        <button type="button" data-zoom="in" aria-label="@L("Zoom in", "قرّب")">+</button>
+                        <button type="button" data-zoom="out" aria-label="@L("Zoom out", "بعّد")">−</button>
+                    </div>
                 </div>
             </div>
             <div class="fo-progress">
                 <div id="fo-pins" class="fo-pins" role="group" aria-label="@L("Change outfit pieces", "تغيير قطع الطقم")"></div>
                 <div><strong id="fo-progress-label">@L("0 of 6 categories", "٠ من ٦ أقسام")</strong><span id="fo-percent">0%</span></div>
                 <progress id="fo-progress" value="0" max="6" aria-label="@L("Outfit progress", "اكتمال الطقم")"></progress>
-                <p>@L("Visual preview on a standard model. Use the size guide for measurements.", "معاينة على نموذج عرض. راجع دليل المقاسات لاختيار قياسك.")</p>
-                <p id="fo-fit-status" role="status" hidden></p>
+                <p id="fo-fit-status" role="status">@L("Loading the fitting room…", "جاري تحميل غرفة القياس…")</p>
             </div>
         </section>
 
@@ -128,5 +141,4 @@
         <div id="fo-dialog-body"></div>
     </dialog>
 </div>
-<script src="~/forge-outfit/try-on.js" asp-append-version="true" asp-location="Footer"></script>
 <script src="~/forge-outfit/studio.js" asp-append-version="true" asp-location="Footer"></script>

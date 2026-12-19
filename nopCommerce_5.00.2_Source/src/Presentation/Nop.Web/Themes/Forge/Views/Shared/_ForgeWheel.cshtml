@@ -1,0 +1,24 @@
+@using Nop.Core
+@inject IWorkContext WorkContext
+@{
+    var ar = (await WorkContext.GetWorkingLanguageAsync()).LanguageCulture.StartsWith("ar");
+    string L(string en, string arabic) => ar ? arabic : en;
+    NopHtml.AppendCssFileParts("~/forge-promotions/promotions.css");
+}
+<dialog id="forge-wheel" class="fp-wheel-modal" lang="@(ar ? "ar" : "en")" aria-labelledby="fp-wheel-title"
+        data-home="@Url.RouteUrl(NopRouteNames.General.HOMEPAGE)"
+        data-status="@Url.RouteUrl("Forge.WheelStatus")" data-spin="@Url.RouteUrl("Forge.WheelSpin")">
+    @Html.AntiForgeryToken()
+    <button type="button" class="fp-close" aria-label="@L("Close", "إغلاق")" data-wheel-close>×</button>
+    <img class="fp-penguin" src="~/forge-assistant/penguin.png" width="68" height="68" alt="" loading="lazy" />
+    <h2 id="fp-wheel-title">@L("Spin & win", "لفّي واربحِي")</h2>
+    <p class="fp-wheel-copy">@L("A welcome discount for your first run with FORGE.", "خصم ترحيبي لأول مغامرة مع FORGE.")</p>
+    <div class="fp-wheel-stage" aria-hidden="true"><span class="fp-pointer"></span><div class="fp-wheel-disc" data-wheel-disc></div></div>
+    <p class="fp-wheel-status" role="status" data-wheel-result></p>
+    <button type="button" class="fp-button" data-wheel-go>@L("Spin the wheel", "لفّي العجلة")</button>
+    <div class="fp-wheel-actions" data-wheel-actions hidden>
+        <a class="fp-button" href="@Url.RouteUrl(NopRouteNames.General.CART)">@L("View cart", "عرض السلة")</a>
+        <button type="button" class="fp-text-button" data-wheel-close>@L("Continue shopping", "كمّلي التسوّق")</button>
+    </div>
+</dialog>
+<script src="~/forge-promotions/wheel.js" asp-append-version="true" asp-location="Footer"></script>

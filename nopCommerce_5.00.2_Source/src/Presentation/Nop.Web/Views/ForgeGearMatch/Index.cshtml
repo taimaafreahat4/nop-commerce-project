@@ -1,0 +1,84 @@
+@using System.Text.Json
+@model Nop.Web.Controllers.ForgeGearMatchController.GameModel
+@{
+    Layout = "_ColumnsOne";
+    var ar = Model.Arabic;
+    string L(string en, string arabic) => ar ? arabic : en;
+    NopHtml.AddTitleParts(L("Gear Match", "لعبة Gear Match"));
+    NopHtml.AppendPageCssClassParts("html-forge-gear-match");
+    NopHtml.AppendCssFileParts("~/forge-gear-match/game.css");
+    var products = JsonSerializer.Serialize(Model.Products, new JsonSerializerOptions(JsonSerializerDefaults.Web));
+}
+
+<section id="forge-gear-match" class="gm" lang="@(ar ? "ar" : "en")" dir="@(ar ? "rtl" : "ltr")"
+         data-products="@products" data-coupon="@Model.Coupon" aria-labelledby="gm-title">
+    <header class="gm-header">
+        <div>
+            <h1 id="gm-title">Gear Match</h1>
+            <p data-text="intro">@L("Find the matching pairs and discover the gear.", "طابقي الأزواج وتعرّفي على معدات FORGE.")</p>
+        </div>
+        @if (Model.Products.Count > 1)
+        {
+            <div class="gm-tools">
+                <button id="gm-restart" type="button" data-text="restart" disabled>@L("Restart", "إعادة")</button>
+                <button id="gm-sound" type="button" data-text="sound" aria-pressed="true">@L("Sound", "الصوت")</button>
+                <button id="gm-language" type="button" aria-label="@(ar ? "Switch to English" : "تغيير اللغة إلى العربية")">@(ar ? "English" : "العربية")</button>
+            </div>
+        }
+    </header>
+    @if (Model.Products.Count > 1)
+    {
+        <dl class="gm-hud">
+            <div><dt data-text="moves">@L("Moves", "الحركات")</dt><dd id="gm-moves">0</dd></div>
+            <div><dt data-text="time">@L("Time", "الوقت")</dt><dd id="gm-time">0:00</dd></div>
+            <div><dt data-text="pairs">@L("Pairs", "الأزواج")</dt><dd id="gm-pairs">0/@Model.Products.Count</dd></div>
+            <div><dt data-text="best">@L("Best", "الأفضل")</dt><dd id="gm-best">–</dd></div>
+        </dl>
+        <progress id="gm-progress" max="@Model.Products.Count" value="0" aria-label="@L("Matched pairs", "الأزواج المتطابقة")"></progress>
+        <p id="gm-status" class="gm-status" role="status"></p>
+        <div class="gm-stage">
+            <div id="gm-board" class="gm-board" role="group" aria-label="@L("Game cards", "بطاقات اللعبة")" inert></div>
+            <div id="gm-start-panel" class="gm-overlay">
+                <div class="gm-sheet">
+                    <h2 data-text="ready">@L("Ready to gear up?", "جاهزة للتحدّي؟")</h2>
+                    <p id="gm-count">@L("Match the cards in pairs.", "طابقي البطاقات بالأزواج.")</p>
+                    <ol class="gm-steps">
+                        <li data-text="step1">@L("Memorize the cards during a quick two-second preview.", "احفظي أماكن البطاقات خلال ثانيتين.")</li>
+                        <li data-text="step2">@L("Flip two cards to find a matching pair.", "اقلبي بطاقتين لتلاقي زوج متطابق.")</li>
+                        <li data-text="step3">@L("Match every pair in the fewest moves to earn three stars.", "طابقي كل الأزواج بأقل عدد حركات لتحصلي على ثلاث نجوم.")</li>
+                    </ol>
+                    <button class="gm-primary" id="gm-start" type="button" data-text="start">@L("Start game", "ابدئي اللعب")</button>
+                </div>
+            </div>
+            <dialog id="gm-results" class="gm-results" aria-labelledby="gm-result-title">
+                <h2 id="gm-result-title" data-text="won">@L("You nailed it!", "برافو عليك!")</h2>
+                <p id="gm-stars" class="gm-stars"></p>
+                <p id="gm-result-stats"></p>
+                <p id="gm-record" class="gm-record" data-text="record" hidden>@L("New personal best!", "رقم قياسي جديد!")</p>
+                <div id="gm-reward" class="gm-reward" hidden>
+                    <p data-text="reward">@L("10% off with this code, subject to store terms.", "خصم ١٠٪ بالكود حسب شروط المتجر.")</p>
+                    <div><code>@Model.Coupon</code><button id="gm-copy" type="button" data-text="copy">@L("Copy code", "انسخي الكود")</button></div>
+                    <p id="gm-copy-status" class="gm-sr" role="status"></p>
+                </div>
+                <h3 data-text="products">@L("Explore the gear you matched", "تصفّحي المعدات اللي طابقتيها")</h3>
+                <div id="gm-products" class="gm-products"></div>
+                <div class="gm-actions">
+                    <button id="gm-again" class="gm-primary" type="button" data-text="again">@L("Play again", "العبي مرة ثانية")</button>
+                    <a href="@Url.RouteUrl(NopRouteNames.General.SEARCH)" data-text="shop">@L("Shop all gear", "تسوّقي كل المعدات")</a>
+                    <button id="gm-close" type="button" data-text="close">@L("Close", "إغلاق")</button>
+                </div>
+                <canvas id="gm-confetti" aria-hidden="true"></canvas>
+            </dialog>
+        </div>
+    }
+    else
+    {
+        <p>@L("The game needs more products to start. Explore the store while we replenish the deck.",
+               "اللعبة بحاجة لمنتجات أكثر لتبدأ. تقدري تتصفّحي المتجر لحد ما تجهز البطاقات.")</p>
+        <a href="@Url.RouteUrl(NopRouteNames.General.SEARCH)">@L("Shop all gear", "تسوّقي كل المعدات")</a>
+    }
+</section>
+@if (Model.Products.Count > 1)
+{
+    <script src="~/forge-gear-match/game.js" asp-append-version="true" asp-location="Footer"></script>
+}

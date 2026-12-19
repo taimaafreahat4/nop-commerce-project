@@ -1,0 +1,62 @@
+@using System.Text.Json
+@model Nop.Web.Controllers.ForgeOutfitController.BundlePage
+@{
+    Layout = "_ColumnsOne";
+    string L(string en, string ar) => Model.Arabic ? ar : en;
+    string Money(decimal value) => $"{Model.Currency} {value.ToString(Model.Currency == "JOD" ? "N3" : "N2", System.Globalization.CultureInfo.InvariantCulture)}";
+    NopHtml.AddTitleParts(L("Gear bundles", "باقات التزلج"));
+    NopHtml.AppendCssFileParts("~/forge-promotions/promotions.css");
+}
+<section id="forge-bundles" class="fp-bundles" lang="@(Model.Arabic ? "ar" : "en")"
+         data-add="@Url.RouteUrl("Forge.AddBundle")" data-currency="@Model.Currency">
+    @Html.AntiForgeryToken()
+    <header class="fp-hero">
+        <h1>@L("Gear bundles", "باقات التزلج")</h1>
+        <p>@L("Choose your sizes and save on the complete kit.", "اختاري المقاسات ووفّري على الطقم الكامل.")</p>
+    </header>
+    @if (Model.Cards.Count == 0)
+    {
+        <p class="fp-empty">@L("Bundles are currently unavailable.", "الباقات غير متاحة حاليًا.")</p>
+    }
+    <div class="fp-grid">
+        @foreach (var card in Model.Cards)
+        {
+            <form class="fp-card" data-key="@card.Key" data-total="@JsonSerializer.Serialize(card.Total)">
+                <header><h2>@card.Name</h2><p>@card.Description</p></header>
+                <div class="fp-products">
+                    @foreach (var product in card.Products)
+                    {
+                        <article class="fp-part" data-product="@product.Id">
+                            <a href="@product.Url">
+                                <img src="@product.Image" alt="" width="72" height="72" loading="lazy"/>
+                                <strong dir="auto">@product.Name</strong>
+                            </a>
+                            @foreach (var option in product.Options)
+                            {
+                                <label><span>@(Model.Arabic && option.Label.Equals("Size", StringComparison.OrdinalIgnoreCase) ? "المقاس" : option.Label)</span>
+                                    <select data-option="@option.Id" required="@option.Required">
+                                        <option value="">@L("Choose", "اختاري")</option>
+                                        @foreach (var value in option.Values)
+                                        {
+                                            <option value="@value.Id">@value.Label</option>
+                                        }
+                                    </select>
+                                </label>
+                            }
+                        </article>
+                    }
+                </div>
+                <dl class="fp-prices">
+                    <div><dt>@L("Separately", "سعر القطع منفصلة")</dt><dd><del data-separate dir="ltr">@Money(card.Separate)</del></dd></div>
+                    <div><dt>@L("You save", "التوفير")</dt><dd data-saving dir="ltr">@Money(card.Saving)</dd></div>
+                    <div><dt>@L("Bundle price", "سعر الباقة")</dt><dd data-total-display dir="ltr">@Money(card.Total)</dd></div>
+                </dl>
+                <p class="fp-card-status" role="status"></p>
+                <button type="submit" class="fp-button">@L("Add bundle to cart", "أضيفي الباقة للسلة")</button>
+            </form>
+        }
+    </div>
+    <p class="fp-terms">@L("One saving per bundle per order. Keep all its pieces in your cart to qualify. Checkout calculates taxes, delivery and other coupons.",
+        "خصم واحد لكل باقة بالطلب. خلي كل قطع الباقة بالسلة حتى ينحسب الخصم. التوصيل والضرائب والكوبونات الثانية بتنحسب عند الدفع.")</p>
+</section>
+<script src="~/forge-promotions/bundles.js" asp-append-version="true" asp-location="Footer"></script>

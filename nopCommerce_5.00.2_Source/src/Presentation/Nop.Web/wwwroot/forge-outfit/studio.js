@@ -10,12 +10,25 @@
   const dialog = $('#fo-dialog');
   const body = $('#fo-dialog-body');
   const selections = new Map();
-  const drawOutfit = createForgeTryOn($('#fo-wearing'), failed => {
-    const status = $('#fo-fit-status');
-    status.hidden = !failed;
-    status.textContent = failed ? L('A product photo could not be fitted. You can view it in your outfit summary.',
-      'تعذّر عرض إحدى صور المنتجات على النموذج. صورتها موجودة ضمن ملخّص الطقم.') : '';
-  });
+  let fittingRoom;
+  const preview = $('.fo-preview');
+  const activate = () => {
+    import(root.dataset.fitting).then(module => {
+      fittingRoom = module.mountFittingRoom(preview, L);
+      fittingRoom?.update(selections);
+    }).catch(() => {
+      $('#fo-fit-status').textContent = L('3D preview is unavailable. Your selected products are shown below.',
+        'عرض 3D غير متاح حاليًا. القطع المختارة ظاهرة تحت.');
+    });
+  };
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      activate();
+    }, { rootMargin: '140px' });
+    observer.observe(preview);
+  } else activate();
   const controls = ['#fo-search', '#fo-sort', '#fo-min', '#fo-max', '#fo-size', '#fo-color', '#fo-brand', '#fo-available'];
   let products = [], currency = '', signedIn = false, selectedSlot = tabs[0].dataset.slot;
   let savedId = '', dialogVersion = 0, requestId = null, adding = false;
@@ -210,7 +223,7 @@
   }
 
   function renderPreview() {
-    drawOutfit(selections);
+    fittingRoom?.update(selections);
     $('[data-action="show-fit"]').hidden = !selections.size;
     const pins = [];
     for (const slot of ['helmets','goggles','jackets','gloves','pants','boots']) {

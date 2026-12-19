@@ -9,12 +9,24 @@
 
 @{
     //Forge: theme texts with English defaults (the companion plugin installs them as Themes.Forge.* resources)
-    var forgeLanguageId = (await workContext.GetWorkingLanguageAsync()).Id;
+    var forgeLanguage = await workContext.GetWorkingLanguageAsync();
+    var forgeLanguageId = forgeLanguage.Id;
+    var ar = forgeLanguage.LanguageCulture.StartsWith("ar");
     Func<string, string, Task<string>> ForgeText = (key, fallback) =>
         localizationService.GetResourceAsync("Themes.Forge." + key, forgeLanguageId, false, fallback);
 
     var forgeAllProducts = await ForgeText("Menu.AllProducts", "All products");
     var forgeInclTax = await workContext.GetTaxDisplayTypeAsync() == TaxDisplayType.IncludingTax;
+    var currentPath = Context.Request.PathBase.Add(Context.Request.Path).Value?.TrimEnd('/');
+    var navigation = new[]
+    {
+        (Url: Url.RouteUrl(NopRouteNames.General.HOMEPAGE), Label: ar ? "الرئيسية" : "Home", Icon: "home", Style: ""),
+        (Url: Url.RouteUrl(NopRouteNames.General.SEARCH), Label: ar ? "كل المعدات" : "Shop", Icon: "bag", Style: ""),
+        (Url: Url.Content("~/size-guide"), Label: ar ? "دليل المقاسات" : "Size guide", Icon: "ruler", Style: ""),
+        (Url: Url.RouteUrl("Forge.Bundles"), Label: ar ? "الباقات الجاهزة" : "Gear bundles", Icon: "layers", Style: "forge-toolbar__split"),
+        (Url: Url.RouteUrl("Forge.GearMatch"), Label: ar ? "لعبة Gear Match" : "Gear Match", Icon: "game", Style: "forge-toolbar__game")
+    };
+    string CurrentPage(string url) => string.Equals(currentPath, url?.TrimEnd('/'), StringComparison.OrdinalIgnoreCase) ? "page" : null;
 }
 <header class="header">
     <a class="skip" href="#main">@T("Header.SkipNavigation.Text")</a>
@@ -65,16 +77,22 @@
     </div>
     @*Forge row 3: buyer toolbar - only the native pages the store has enabled, a zone for quick-order / quote plugins,
       and the current tax display type*@
-    <nav class="forge-toolbar" aria-label="Store navigation">
+    <nav class="forge-toolbar" aria-label="@(ar ? "التنقّل في المتجر" : "Store navigation")">
         <div class="forge-container forge-toolbar__inner">
             <ul class="forge-toolbar__links">
-                <li><a href="@Url.Content("~/")">@(forgeLanguageId == 2 ? "الرئيسية" : "Home")</a></li>
-                <li><a href="@Url.RouteUrl(NopRouteNames.General.SEARCH)">@(forgeLanguageId == 2 ? "كل المعدات" : "Shop")</a></li>
-                <li><a href="@Url.Content("~/size-guide")">@(forgeLanguageId == 2 ? "دليل المقاسات" : "Size guide")</a></li>
-                <li><a href="@Url.RouteUrl("Forge.Outfit")">@(forgeLanguageId == 2 ? "جهّز طقم التزلج" : "Build your outfit")</a></li>
+                @foreach (var item in navigation)
+                {
+                    <li class="@item.Style">
+                        <a href="@item.Url" aria-current="@CurrentPage(item.Url)">
+                            <span class="forge-icon forge-icon--@item.Icon" aria-hidden="true"></span>
+                            <span>@item.Label</span>
+                        </a>
+                    </li>
+                }
                 @if (catalogSettings.NewProductsEnabled)
                 {
-                    <li><a href="@Url.RouteUrl(NopRouteNames.General.NEW_PRODUCTS)"><span class="forge-icon forge-icon--tag" aria-hidden="true"></span>@(await ForgeText("Toolbar.NewProducts", "New products"))</a></li>
+                    var newProducts = Url.RouteUrl(NopRouteNames.General.NEW_PRODUCTS);
+                    <li><a href="@newProducts" aria-current="@CurrentPage(newProducts)"><span class="forge-icon forge-icon--tag" aria-hidden="true"></span><span>@(await ForgeText("Toolbar.NewProducts", ar ? "وصل حديثًا" : "New products"))</span></a></li>
                 }
             </ul>
             <div class="forge-toolbar__zone">@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = "forge_header_toolbar" })</div>

@@ -1,0 +1,268 @@
+{
+  "rig": "forge-ski-a1",
+  "products": {
+    "65": [
+      {
+        "slot": "boots",
+        "slug": "comfort-ski-boots-70",
+        "file": "comfort-ski-boots-70.glb",
+        "revision": "19d4f7fd2a63",
+        "preview": "photo-reference",
+        "hide": [
+          "feet"
+        ]
+      }
+    ],
+    "66": [
+      {
+        "slot": "boots",
+        "slug": "comfort-ski-boots-80",
+        "file": "comfort-ski-boots-80.glb",
+        "revision": "a5a22fab922a",
+        "preview": "photo-reference",
+        "hide": [
+          "feet"
+        ]
+      }
+    ],
+    "67": [
+      {
+        "slot": "boots",
+        "slug": "performance-ski-boots-90",
+        "file": "performance-ski-boots-90.glb",
+        "revision": "6e396cb87776",
+        "preview": "photo-reference",
+        "hide": [
+          "feet"
+        ]
+      }
+    ],
+    "68": [
+      {
+        "slot": "boots",
+        "slug": "race-ski-boots-110",
+        "file": "race-ski-boots-110.glb",
+        "revision": "06d04a537d3c",
+        "preview": "photo-reference",
+        "hide": [
+          "feet"
+        ]
+      }
+    ],
+    "69": [
+      {
+        "slot": "boots",
+        "slug": "junior-ski-boots",
+        "file": "junior-ski-boots.glb",
+        "revision": "3099d03886f3",
+        "preview": "photo-reference",
+        "hide": [
+          "feet"
+        ]
+      }
+    ],
+    "70": [
+      {
+        "slot": "boots",
+        "slug": "snowboard-boots-basic",
+        "file": "snowboard-boots-basic.glb",
+        "revision": "5155e68e048d",
+        "preview": "photo-reference",
+        "hide": [
+          "feet"
+        ]
+      }
+    ],
+    "71": [
+      {
+        "slot": "boots",
+        "slug": "snowboard-boots-pro",
+        "file": "snowboard-boots-pro.glb",
+        "revision": "83bfa6b72cec",
+        "preview": "photo-reference",
+        "hide": [
+          "feet"
+        ]
+      }
+    ],
+    "80": [
+      {
+        "slot": "helmets",
+        "slug": "snow-helmet-basic",
+        "file": "snow-helmet-basic.glb",
+        "revision": "1551c3824be2",
+        "preview": "photo-reference",
+        "hide": []
+      }
+    ],
+    "81": [
+      {
+        "slot": "helmets",
+        "slug": "snow-helmet-pro",
+        "file": "snow-helmet-pro.glb",
+        "revision": "cf822aeb268b",
+        "preview": "photo-reference",
+        "hide": []
+      }
+    ],
+    "82": [
+      {
+        "slot": "helmets",
+        "slug": "junior-snow-helmet",
+        "file": "junior-snow-helmet.glb",
+        "revision": "548589257084",
+        "preview": "photo-reference",
+        "hide": []
+      }
+    ],
+    "83": [
+      {
+        "slot": "helmets",
+        "slug": "helmet-with-visor",
+        "file": "helmet-with-visor.glb",
+        "revision": "62419f91e787",
+        "preview": "photo-reference",
+        "hide": []
+      }
+    ],
+    "84": [
+      {
+        "slot": "goggles",
+        "slug": "ski-goggles-clear",
+        "file": "ski-goggles-clear.glb",
+        "revision": "d7be9d789f6b",
+        "preview": "photo-reference",
+        "hide": []
+      }
+    ],
+    "85": [
+      {
+        "slot": "goggles",
+        "slug": "ski-goggles-smoke",
+        "file": "ski-goggles-smoke.glb",
+        "revision": "bc101c4822f5",
+        "preview": "photo-reference",
+        "hide": []
+      }
+    ],
+    "86": [
+      {
+        "slot": "goggles",
+        "slug": "anti-fog-goggles-pro",
+        "file": "anti-fog-goggles-pro.glb",
+        "revision": "49901384191a",
+        "preview": "photo-reference",
+        "hide": []
+      }
+    ],
+    "87": [
+      {
+        "slot": "goggles",
+        "slug": "uv-protection-goggles",
+        "file": "uv-protection-goggles.glb",
+        "revision": "6d7a11f75385",
+        "preview": "photo-reference",
+        "hide": []
+      }
+    ],
+    "95": [
+      {
+        "slot": "jackets",
+        "slug": "waterproof-ski-jacket",
+        "file": "waterproof-ski-jacket.glb",
+        "revision": "700428895d5d",
+        "preview": "photo-reference",
+        "hide": [
+          "torso",
+          "arms"
+        ]
+      }
+    ],
+    "96": [
+      {
+        "slot": "jackets",
+        "slug": "premium-ski-jacket",
+        "file": "premium-ski-jacket.glb",
+        "revision": "692372c28746",
+        "preview": "photo-reference",
+        "hide": [
+          "torso",
+          "arms"
+        ]
+      }
+    ],
+    "97": [
+      {
+        "slot": "jackets",
+        "slug": "snowboard-jacket",
+        "file": "snowboard-jacket.glb",
+        "revision": "1e1ed482b67e",
+        "preview": "photo-reference",
+        "hide": [
+          "torso",
+          "arms"
+        ]
+      }
+    ],
+    "98": [
+      {
+        "slot": "pants",
+        "slug": "ski-pants-basic",
+        "file": "ski-pants-basic.glb",
+        "revision": "dc43dfa5951d",
+        "preview": "photo-reference",
+        "hide": [
+          "legs"
+        ]
+      }
+    ],
+    "99": [
+      {
+        "slot": "pants",
+        "slug": "ski-pants-pro",
+        "file": "ski-pants-pro.glb",
+        "revision": "bee62055f006",
+        "preview": "photo-reference",
+        "hide": [
+          "legs"
+        ]
+      }
+    ],
+    "100": [
+      {
+        "slot": "pants",
+        "slug": "snowboard-pants",
+        "file": "snowboard-pants.glb",
+        "revision": "596a1f166955",
+        "preview": "photo-reference",
+        "hide": [
+          "legs"
+        ]
+      }
+    ],
+    "104": [
+      {
+        "slot": "gloves",
+        "slug": "waterproof-gloves",
+        "file": "waterproof-gloves.glb",
+        "revision": "0c50b9a4cbda",
+        "preview": "photo-reference",
+        "hide": [
+          "hands"
+        ]
+      }
+    ],
+    "105": [
+      {
+        "slot": "gloves",
+        "slug": "heated-ski-gloves",
+        "file": "heated-ski-gloves.glb",
+        "revision": "ec93fd26c72a",
+        "preview": "photo-reference",
+        "hide": [
+          "hands"
+        ]
+      }
+    ]
+  }
+}

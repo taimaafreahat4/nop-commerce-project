@@ -94,8 +94,16 @@
   background: radial-gradient(ellipse at 50% 55%, #051924c9, #0a263480 29%, #3c718938 54%, transparent 72%);
 }
 .fo-figure { position: absolute; left: 50%; bottom: 3%; width: min(92cqw, 63cqh); aspect-ratio: 2/3; transform: translateX(-50%); }
-.fo-figure :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.fo-figure img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .fo-mannequin { filter: drop-shadow(0 10px 14px #061926a8); }
+#fo-3d { position: absolute; inset: 0 0 40px; }
+#fo-3d canvas { width: 100%; height: 100%; display: block; touch-action: none; }
+.fo-preview[data-room="ready"] .fo-figure { display: none; }
+.fo-room-tools { position: absolute; inset: auto 12px 6px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.fo-room-tools [role="group"] { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid #497089; border-radius: 8px; background: #102b3d; }
+.fo-room-tools button { min-width: 32px; min-height: 30px; padding: 3px 7px; color: #e7f7fd; font: inherit; font-size: .73rem; border: 0; border-radius: 5px; background: transparent; }
+.fo-room-tools button:hover, .fo-room-tools button[aria-pressed="true"] { background: #92e5ee; color: #103342; }
+#fo-fit-status { min-height: 1.2em; }
 .fo-progress .fo-pins { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 5px; margin-bottom: 11px; }
 .fo-pin {
   display: grid; justify-items: center; gap: 3px; min-width: 0; padding: 4px; text-align: center;

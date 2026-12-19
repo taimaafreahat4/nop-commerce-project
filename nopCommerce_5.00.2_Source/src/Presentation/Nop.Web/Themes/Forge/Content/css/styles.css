@@ -100,7 +100,7 @@
   --forge-grid-gap: 16px;
   --forge-header-h: 68px;           /* main bar */
   --forge-topbar-h: 34px;
-  --forge-nav-h: 40px;              /* buyer toolbar */
+  --forge-nav-h: 52px;              /* buyer toolbar */
   --forge-tap: 40px;
   --forge-ctl-h: 38px;              /* inputs and buttons */
   --forge-row-pad: 10px;            /* catalogue table rows */
@@ -797,23 +797,37 @@ html.forge-header-light .forge-hl__btn:hover { background: var(--forge-surface-2
 .mini-shopping-cart .checkout-button { background: var(--forge-accent); color: var(--forge-on-accent); }
 .mini-shopping-cart .checkout-button:hover { background: var(--forge-accent-hover); }
 
-/* -- buyer toolbar: order history, compare, recently viewed, new products, brands, plugin zone -- */
+/* -- Store navigation -- */
 .forge-toolbar {
-  background: var(--forge-steel);
-  color: var(--forge-text);
-  border-bottom: 1px solid var(--forge-border);
-  font-size: .8125rem;
+  background: linear-gradient(180deg, #f5fafd, #ffffff);
+  color: #18394a;
+  border-bottom: 1px solid #dceaf0;
+  box-shadow: 0 3px 8px #102f4410;
+  font-size: .875rem;
 }
 .forge-toolbar__inner { display: flex; align-items: center; gap: var(--forge-space-4); min-height: var(--forge-nav-h); }
-.forge-toolbar__links { display: flex; align-items: center; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
-.forge-toolbar__links::-webkit-scrollbar { display: none; }
-.forge-toolbar__links a {
-  display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 10px;
-  border-radius: var(--forge-radius-sm); color: var(--forge-text); font-weight: 600; white-space: nowrap;
+.forge-toolbar__links {
+  display: flex; flex: 1 1 auto; align-items: center; gap: 5px; min-width: 0; margin: 0;
+  padding-block: 5px; padding-inline: 2px; overflow-x: auto; scrollbar-width: none;
+  overscroll-behavior-inline: contain;
 }
-.forge-toolbar__links a:hover { background: var(--forge-surface); text-decoration: none; }
-.forge-toolbar__links .forge-icon { width: 17px; height: 17px; color: var(--forge-primary); }
-.forge-toolbar__links li:first-child a { margin-inline-start: -10px; }
+.forge-toolbar__links::-webkit-scrollbar { display: none; }
+.forge-toolbar__links > li { flex: none; list-style: none; }
+.forge-toolbar__links .forge-toolbar__split { border-inline-start: 1px solid #d7e7ee; margin-inline-start: 5px; padding-inline-start: 9px; }
+.forge-toolbar__links a {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 11px;
+  border: 1px solid transparent; border-radius: 9px; color: #18394a; font-weight: 650; white-space: nowrap;
+  transition: background-color .18s, color .18s, border-color .18s;
+}
+.forge-toolbar__links .forge-icon { width: 16px; height: 16px; color: #376b7e; flex: none; }
+.forge-toolbar__links .forge-toolbar__game a { background: #e8f7fb; color: #12596d; }
+.forge-toolbar__links a:hover { background: #e9f3f8; border-color: #cce0e9; text-decoration: none; }
+.forge-toolbar__links a:focus-visible { outline: 2px solid #237790; outline-offset: -2px; }
+.forge-toolbar__links a[aria-current="page"] { background: #133a51; border-color: #133a51; color: white; }
+.forge-toolbar__links a[aria-current="page"] .forge-icon { color: #70dbe7; }
+.forge-toolbar__links a[aria-current="page"]:focus-visible { outline-color: #83e4ed; }
+.forge-icon--ruler { --forge-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 15 15 3l6 6L9 21zM7 11l2 2m1-5 2 2m1-5 2 2'/%3E%3C/svg%3E"); }
+.forge-icon--game { --forge-i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 6h10a3 3 0 0 1 3 2.6l1 6.4a2.4 2.4 0 0 1-4.2 1.9l-1.4-1.5H8.6l-1.4 1.5A2.4 2.4 0 0 1 3 15l1-6.4A3 3 0 0 1 7 6Zm0 4v4m-2-2h4m6-1h.1m2 2h.1'/%3E%3C/svg%3E"); }
 .forge-toolbar__zone { display: flex; align-items: center; gap: 8px; }
 .forge-toolbar__zone:empty { display: none; }
 .forge-toolbar__tax {
@@ -822,7 +836,13 @@ html.forge-header-light .forge-hl__btn:hover { background: var(--forge-surface-2
 }
 .forge-toolbar__tax strong { color: var(--forge-text); }
 .forge-toolbar__tax::before { content: ""; width: 8px; height: 8px; background: var(--forge-accent); transform: rotate(45deg); }
-@media (max-width: 767px) { .forge-toolbar { display: none; } }
+@media (max-width: 767px) {
+  .forge-toolbar { font-size: .8125rem; }
+  .forge-toolbar__links { gap: 4px; }
+  .forge-toolbar__links a { min-height: 36px; padding-inline: 9px; gap: 6px; }
+  .forge-toolbar__links .forge-icon { width: 14px; height: 14px; }
+  .forge-toolbar__links .forge-toolbar__split { margin-inline-start: 2px; padding-inline-start: 5px; }
+}
 /* ==========================================================================
    6. "All products": department panel on desktop, drawer on mobile
    The native nop 5.00 main menu (MainMenu component, list and grid item templates)
@@ -874,6 +894,7 @@ html.forge-header-light .forge-hl__btn:hover { background: var(--forge-surface-2
   .forge-drawer__extra { display: block; flex: none; padding: var(--forge-space-3) var(--forge-space-4) var(--forge-space-4); border-top: 1px solid var(--forge-border); background: var(--forge-surface-2); }
   .forge-drawer__links { display: grid; gap: 0; margin-bottom: var(--forge-space-3); }
   .forge-drawer__links a { display: flex; align-items: center; gap: 12px; min-height: var(--forge-tap); color: var(--forge-text); font-weight: 600; }
+  .forge-drawer__links a[aria-current="page"] { color: #105f76; }
   .forge-drawer__links .forge-icon { width: 20px; height: 20px; color: var(--forge-primary); }
   .forge-drawer__extra .header-selectors-wrapper { flex-wrap: wrap; margin: 0; gap: var(--forge-space-2); }
   .forge-drawer__extra .header-selectors-wrapper select {
@@ -3457,7 +3478,7 @@ html body input[type="number"] {
 .forge-hidden { display: none !important; }
 .clearfix::after { content: ""; display: table; clear: both; }
 @media (max-width: 1023px) {
-  :root { --forge-topbar-h: 0px; --forge-nav-h: 0px; --forge-header-h: 108px; }
+  :root { --forge-topbar-h: 0px; --forge-nav-h: 47px; --forge-header-h: 108px; }
   .forge-topbar { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3563,11 +3584,10 @@ html body input[type="number"] {
 .forge-clean-footer .footer-info{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
 .forge-clean-footer .footer-info>a{font-size:11px;color:#aac5d5}
 .forge-clean-footer .footer-lower{padding-bottom:110px}
-.forge-toolbar__inner{justify-content:flex-start}
 .html-home-page .snowpeak-hero{width:100%;flex-shrink:0;margin:0;min-height:440px}
 .html-home-page .snowpeak-hero__content{width:min(72%,760px)}
 .snowpeak-hero[dir="rtl"]{direction:rtl;text-align:right}
 [dir="rtl"] .snowpeak-hero{direction:rtl;text-align:right}
 [dir="rtl"] .html-home-page .snowpeak-hero h1,[dir="rtl"] .snowpeak-hero h1{letter-spacing:0;line-height:1.35}
-@media(max-width:700px){.html-home-page .snowpeak-hero{min-height:360px}.html-home-page .snowpeak-hero__content{width:100%}.forge-clean-footer .footer-upper{grid-template-columns:1fr 1fr;gap:28px}.forge-clean-footer .forge-footer-about{grid-column:1/-1}.forge-clean-footer .footer-lower{gap:20px}.forge-toolbar__links{gap:18px}}
+@media(max-width:700px){.html-home-page .snowpeak-hero{min-height:360px}.html-home-page .snowpeak-hero__content{width:100%}.forge-clean-footer .footer-upper{grid-template-columns:1fr 1fr;gap:28px}.forge-clean-footer .forge-footer-about{grid-column:1/-1}.forge-clean-footer .footer-lower{gap:20px}}
 

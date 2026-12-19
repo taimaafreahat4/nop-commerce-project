@@ -26,13 +26,14 @@ using Nop.Web.Framework.Mvc.Routing;
 namespace Nop.Web.Controllers;
 
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
-public class ForgeOutfitController(
+public partial class ForgeOutfitController(
     IStoreContext stores, IWorkContext work, ICategoryService categories, IProductService products,
     IProductModelFactory productModels, IProductAttributeService attributes, IProductAttributeParser parser,
     IManufacturerService manufacturers, ILocalizationService localization, INopUrlHelper urls,
     IPictureService pictures, IShoppingCartService cart, ITaxService tax, ICurrencyService currencies, IPriceCalculationService pricing,
     IOrderTotalCalculationService orderTotals, IPermissionService permissions, ICustomerService customers,
-    IGenericAttributeService preferences, IHtmlFormatter html, IMemoryCache requests) : BasePublicController
+    IGenericAttributeService preferences, IHtmlFormatter html, IMemoryCache requests,
+    Nop.Services.Discounts.IDiscountService discounts) : BasePublicController
 {
     private const string SavedKey = "Forge.SavedOutfits";
     private const int MaxSaved = 12;

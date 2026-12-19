@@ -2,7 +2,7 @@
 
 ## Feature
 
-Build Your Ski Outfit is a dedicated page in the FORGE storefront. The homepage and store navigation link to it. The page works in Arabic and English and brings together a searchable catalog, a skier mannequin wearing the selected pieces, and an outfit summary. Shoppers can choose one piece in each of six categories, edit or swap pieces, save or share the result, and buy any number of selected pieces.
+Build Your Ski Outfit is a dedicated page in the FORGE storefront, reached from the homepage. The page works in Arabic and English and brings together a searchable catalog, an interactive 3D fitting room and an outfit summary. Shoppers can choose one piece in each of six categories, edit or swap pieces, save or share the result, and buy any number of selected pieces.
 
 The budget meter uses the selected products’ current prices. Over budget, the FORGE penguin shows the difference and offers lower-priced replacements when the catalog has them. The shopper chooses whether to swap each piece. Recommendations also suggest pieces for empty categories. They use category relationships and price, with the catalog’s availability and the shopper’s budget.
 
@@ -14,8 +14,11 @@ The budget meter uses the selected products’ current prices. Over budget, the 
 | Added | `src/Presentation/Nop.Web/Views/ForgeOutfit/Index.cshtml` |
 | Added | `src/Presentation/Nop.Web/wwwroot/forge-outfit/studio.css` |
 | Added | `src/Presentation/Nop.Web/wwwroot/forge-outfit/studio.js` |
-| Added | `src/Presentation/Nop.Web/wwwroot/forge-outfit/try-on.js` |
-| Added | `src/Presentation/Nop.Web/wwwroot/forge-outfit/skier-model.webp` |
+| Added | `src/Presentation/Nop.Web/wwwroot/forge-outfit/fitting-room.js` and `fitting-avatar.js` |
+| Added | `src/Presentation/Nop.Web/wwwroot/forge-outfit/garments/catalog.json`, 23 fitted GLBs and the vendored Three.js runtime |
+| Added | `src/Presentation/Nop.Web/wwwroot/forge-outfit/skier-model.webp` for the WebGL fallback |
+| Added | `FORGE-Submission/author_fitting_garments.py` to regenerate the fitted assets |
+| Modified | `src/Presentation/Nop.Web.Framework/Infrastructure/Extensions/ApplicationBuilderExtensions.cs` to serve GLBs with their model media type |
 | Modified | `src/Presentation/Nop.Web/Infrastructure/RouteProvider.cs` |
 | Modified | `src/Presentation/Nop.Web/Themes/Forge/Views/Home/Index.cshtml` |
 | Modified | `src/Presentation/Nop.Web/Themes/Forge/Views/Shared/_Header.cshtml` |
@@ -72,5 +75,18 @@ The share URL carries the public product and option IDs in its fragment. The rec
 - A guest named, saved and reopened that outfit. A second browser session opened its share URL. The guest access check for account storage passed. Signed-in outfit persistence still needs an account session check.
 - The server rejected a missing required size and returned updated prices for a stale review. The ordinary purchase path added both real products with their size selections to the native cart and reached the one-page checkout.
 - The test ended at checkout. PayPal capture and order confirmation were outside the run.
-- The browser fits the actual catalog photos to a photorealistic skier model and updates the layers as shoppers add, swap or remove pieces. The jacket follows the model’s collar, shoulders and sleeves. Open-face helmets expose the model’s face within the shell, and trousers layer over the boot cuffs. The visual check covered all 23 current products, partial outfits with open-face and visored helmets, and complete outfits on desktop and mobile. It is a 2D styling preview on a standard model. Use the size guide for fit and measurements.
+- The 3D room shows a rigged, standard-size mannequin with orbit, four views and zoom. Selected products without matched 3D assets appear as catalog photos in the selection strip and summary. WebGL fallback keeps catalog and purchasing actions available.
 - This catalog provides size options. Color swatches and the color filter appear when product color data supports them. Products requiring custom text, file uploads or special purchase controls open their regular product pages.
+
+## 3D garment delivery
+
+All 23 current outfit products have their own GLB. The garments use true mesh geometry, weighted to the fixed-pose shared rig, with physical volume and modeled details such as cuffs, pockets, helmet openings, straps and buckles. Their design and colors are based on the store's product photos. They share the standard mannequin dimensions. Real-world fit, materials and hidden construction details require manufacturer measurements or reference meshes. The fitting room labels these models as styling previews, and size choices still use the actual store catalog.
+
+Run `python FORGE-Submission/author_fitting_garments.py` from the source root to regenerate the current GLBs and manifest. The script pairs each product ID with its current URL slug to avoid accidentally showing a model on a different product after a catalog migration. The three jacket and three pants meshes share the model’s rig and use separate style-specific geometry and materials. The manifest lists where garment coverage can hide the mannequin’s underlying base layers.
+
+1. Fit the garment mesh to the `forge-ski-a1` rest pose defined by the joint names and world coordinates in `fitting-avatar.js`. Use meter units, Y up, +Z forward and the soles near Y = 0. Keep the mesh and inverse bind matrices in the same coordinate system. For rigid gear, assign its parts to the corresponding joint with 100% weight.
+2. Model sleeves, hems, cuffs, soles and helmet openings with clearance from the body and from adjacent equipment. Bake folds, normals and roughness into optimized PBR assets. Use self-contained GLB with embedded textures. The runtime accepts uncompressed glTF 2.0 meshes and standard material maps.
+3. Put each GLB beside `garments/catalog.json`. Add a list of records under the real product ID. A record contains `slot`, `file` and the product's `slug`. An optional `options` dictionary maps nopCommerce attribute-mapping IDs to their value IDs for a variant-specific mesh. Omit it when the asset is the shared styling preview for the product. The optional `hide` array hides fully covered mannequin regions named `torso`, `arms`, `hands`, `legs`, `feet` or `head`.
+4. Open the product in the fitting room and review front, back and both sides with adjacent garments equipped. The loader rejects meshes using a different skeleton or inverse bind pose. Garments load on selection and their GPU resources are released when replaced or removed.
+
+The fitting room uses Three.js 0.187.0. Its local bundle contains the renderer, GLTFLoader and OrbitControls. The adjacent MIT license identifies the third-party code.

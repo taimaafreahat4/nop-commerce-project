@@ -34,6 +34,17 @@ public partial class RouteProvider : BaseRouteProvider, IRouteProvider
         endpointRouteBuilder.MapControllerRoute(name: "Forge.Outfit",
             pattern: $"{lang}/build-your-outfit",
             defaults: new { controller = "ForgeOutfit", action = "Index" });
+        endpointRouteBuilder.MapControllerRoute(name: "Forge.GearMatch",
+            pattern: $"{lang}/gear-match",
+            defaults: new { controller = "ForgeGearMatch", action = "Index" });
+        endpointRouteBuilder.MapControllerRoute(name: "Forge.Bundles",
+            pattern: $"{lang}/gear-bundles", defaults: new { controller = "ForgeOutfit", action = "Bundles" });
+        endpointRouteBuilder.MapControllerRoute(name: "Forge.AddBundle",
+            pattern: $"{lang}/gear-bundles/add", defaults: new { controller = "ForgeOutfit", action = "AddBundle" });
+        endpointRouteBuilder.MapControllerRoute(name: "Forge.WheelStatus",
+            pattern: $"{lang}/forge-wheel/status", defaults: new { controller = "ForgeWheel", action = "Status" });
+        endpointRouteBuilder.MapControllerRoute(name: "Forge.WheelSpin",
+            pattern: $"{lang}/forge-wheel/spin", defaults: new { controller = "ForgeWheel", action = "Spin" });
         foreach (var (path, action) in new (string Path, string Action)[]
         {
             ("catalog", "Catalog"), ("quote", "Quote"), ("cart", "AddOutfit"),

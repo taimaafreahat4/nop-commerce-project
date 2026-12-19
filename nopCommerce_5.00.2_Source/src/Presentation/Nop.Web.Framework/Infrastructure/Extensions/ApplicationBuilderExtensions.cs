@@ -294,7 +294,14 @@ public static class ApplicationBuilderExtensions
         });
 
         //common static files
-        application.UseStaticFiles(new StaticFileOptions { OnPrepareResponse = staticFileResponse });
+        application.UseStaticFiles(new StaticFileOptions
+        {
+            OnPrepareResponse = staticFileResponse,
+            ContentTypeProvider = new FileExtensionContentTypeProvider
+            {
+                Mappings = { [".glb"] = MimeTypes.ModelGlb }
+            }
+        });
 
         //images
         application.UseStaticFiles(new StaticFileOptions
